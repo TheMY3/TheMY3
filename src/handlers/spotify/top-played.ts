@@ -17,7 +17,10 @@ import {
   SPOTIFY_DATA_SOURCES,
   SPOTIFY_TIME_RANGE_KEYS,
 } from '../../config';
-import { convertToImageResponse } from '../../services/general';
+import {
+  convertToImageResponse,
+  getTheme,
+} from '../../services/general';
 import { TopPlayed } from '../../components/spotify/TopPlayed';
 
 // Types
@@ -67,7 +70,7 @@ export default async function (req: VercelRequest, res: VercelResponse) {
 
     // Generating the component and rendering it
     const text: string = renderToString(
-      TopPlayed({ trackLists: convertedTrackLists })
+      TopPlayed({ trackLists: convertedTrackLists, theme: getTheme(req) })
     );
 
     return res.send(text);

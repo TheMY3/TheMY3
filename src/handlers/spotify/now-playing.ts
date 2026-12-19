@@ -16,7 +16,10 @@ import {
   getLastPlayed,
   getTracksAudioFeatures,
 } from '../../services/spotify';
-import { convertToImageResponse } from '../../services/general';
+import {
+  convertToImageResponse,
+  getTheme,
+} from '../../services/general';
 import { ERROR_MESSAGE_500 } from '../../config';
 import { Player } from '../../components/spotify/NowPlaying';
 
@@ -98,6 +101,7 @@ export default async function (req: VercelRequest, res: VercelResponse) {
       duration,
       isPlaying,
       progress,
+      theme: getTheme(req),
       track,
     }));
 
