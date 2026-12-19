@@ -3,9 +3,14 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 /**
- * Chess.com username to request daily games from.
+ * Chess.com username whose last game is shown.
  */
 export const CHESS_COM_USERNAME = process.env.CHESS_COM_USERNAME || 'themy3';
+
+/**
+ * Where a click on the chess card goes: a new game against me.
+ */
+export const CHESS_CHALLENGE_URL = `https://www.chess.com/play/online/new?opponent=${CHESS_COM_USERNAME}`;
 
 /**
  * Current environment.
@@ -36,16 +41,6 @@ export const STATE: string = process.env.STATE || 'some_random_string';
  * Callback URL for Spotify authorization.
  */
 export const CALLBACK_URL = 'http://localhost:3000/api/auth';
-
-/**
- * Empty FEN used for empty games.
- */
-export const EMPTY_CHESS_BOARD_FEN = '8/8/8/8/8/8/8/8/';
-
-/**
- * Location of images.
- */
-export const GITHUB_CHESS_IMAGES_DIRECTORY_URL = 'https://raw.githubusercontent.com/andyruwruw/andyruwruw/master/src/assets/images/';
 
 /**
  * Spotify authorization endpoint.
