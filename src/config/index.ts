@@ -9,7 +9,8 @@ export const CHESS_COM_USERNAME = process.env.CHESS_COM_USERNAME || 'themy3';
 
 /**
  * The last game changes a few times a day at most: let the edge cache keep it
- * for 30 minutes instead of calling chess.com on every README view.
+ * for 30 minutes instead of calling chess.com on every README view, and serve
+ * a stale card for up to a day while it refreshes.
  */
 export const CHESS_CACHE_CONTROL = 's-maxage=1800, stale-while-revalidate=86400';
 

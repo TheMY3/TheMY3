@@ -22,3 +22,10 @@ test('orientBoard white is identity', () => {
   const b = parseFen('k7/8/8/8/8/8/8/7K w - - 0 1');
   expect(orientBoard(b, 'white')).toEqual(b);
 });
+
+test('parseFen ignores the crazyhouse pocket', () => {
+  const b = parseFen('rnbqkbnr/8/8/8/8/8/8/RNBQKBNR[Pp] w KQkq - 0 1');
+  expect(b).toHaveLength(8);
+  b.forEach((row) => expect(row).toHaveLength(8));
+  expect(b[7][7]).toBe('wR');
+});

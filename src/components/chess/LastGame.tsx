@@ -46,7 +46,9 @@ const ChessBoard = ({ board }: { board: Board }) => (
 export const LastGame: React.FC<{ data: IChessCardData }> = ({ data }) => {
   const { game, rapid, puzzles } = data;
   const board = game ? game.board : EMPTY_BOARD;
-  const pieces = Array.from(new Set(board.flat().filter(Boolean))) as Piece[];
+  const pieces = Array.from(new Set(
+    ([] as (Piece | null)[]).concat(...board).filter((p): p is Piece => p !== null),
+  ));
 
   return (
     <ConvertSVG

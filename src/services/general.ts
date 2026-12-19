@@ -46,9 +46,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const ago = (count: number, unit: string): string => `${count} ${unit}${count === 1 ? '' : 's'} ago`;
 
 /**
- * How long ago a game ended, in plain words.
+ * How long ago a moment was, in plain words.
  *
- * @param {number} endTimeSec Game end time, unix seconds.
+ * @param {number} endTimeSec The moment, unix seconds.
  * @param {number} nowMs Current time, unix milliseconds.
  * @returns {string} "today", "yesterday", "3 days ago", "2 months ago"...
  */

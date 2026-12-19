@@ -76,3 +76,7 @@ test('pills come from stats and are left out when missing', () => {
   expect(data.rapid).toBe(462);
   expect(data.puzzles).toBe(1441);
 });
+
+test('throws when my username is on neither side instead of guessing', () => {
+  expect(() => toCardData([lastGame], {}, 'someone-else', NOW)).toThrow(/someone-else/);
+});

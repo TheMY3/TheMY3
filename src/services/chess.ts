@@ -18,11 +18,13 @@ import {
 /**
  * Turns the placement part of a FEN into a board, rank 8 first.
  *
- * @param {string} fen FEN string (only the placement field is read).
+ * @param {string} fen FEN string (only the placement field is read; a
+ * crazyhouse pocket like "[Pp]" is dropped).
  * @returns {Board} 8x8 board.
  */
 export const parseFen = (fen: string): Board => fen
   .split(' ')[0]
+  .replace(/\[.*\]$/, '')
   .split('/')
   .map((rank) => {
     const row: (Piece | null)[] = [];
@@ -61,7 +63,8 @@ const WIN_TEXT: Record<string, string> = {
 };
 
 /**
- * Draw result codes (the same for both players).
+ * Draw result codes (the same for both players). getOutcome also uses these
+ * keys: any code that is not "win" and not listed here counts as a loss.
  */
 const DRAW_TEXT: Record<string, string> = {
   agreed: 'draw · agreed',
@@ -150,9 +153,12 @@ export const toCardData = (
   }
 
   const last = games.reduce((a, b) => (b.end_time > a.end_time ? b : a));
-  const side: Side = last.black.username.toLowerCase() === username.toLowerCase()
-    ? 'black'
-    : 'white';
+  const side = ([ 'white', 'black' ] as Side[])
+    .find((color) => last[color].username.toLowerCase() === username.toLowerCase());
+
+  if (!side) {
+    throw new Error(`chess: ${username} played neither side of the last game`);
+  }
   const me = last[side];
   const opponent = last[side === 'white' ? 'black' : 'white'];
 
@@ -188,7 +194,11 @@ export const getChessCardData = async (username: string): Promise<IChessCardData
   const user = encodeURIComponent(username.toLowerCase());
   const [{ data: { archives } }, { data: stats }] = await Promise.all([
     http.get<{ archives: string[] }>(`${CHESS_API}/${user}/games/archives`),
-    http.get<IChessStats>(`${CHESS_API}/${user}/stats`),
+    // Stats only feed the optional pills: losing them must not lose the card.
+    http.get<IChessStats>(`${CHESS_API}/${user}/stats`).catch((error) => {
+      console.error('chess: stats request failed, hiding rating pills', error);
+      return { data: {} as IChessStats };
+    }),
   ]);
 
   const games: IChessGame[] = archives.length

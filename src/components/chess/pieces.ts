@@ -2,8 +2,8 @@
 import { Piece } from '../../types/chess';
 
 /**
- * Chess piece images, inlined as data URIs: GitHub serves README images
- * through a proxy that will not load external images inside an SVG.
+ * Chess piece images, inlined as data URIs: an SVG shown as an <img> (as
+ * README images are) cannot load external images.
  *
  * Pieces by Colin M.L. Burnett ("cburnett" set), taken from lichess
  * (public/piece/cburnett). Originally published on Wikimedia Commons under

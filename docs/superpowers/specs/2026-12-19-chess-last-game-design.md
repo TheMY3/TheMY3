@@ -11,7 +11,7 @@ Add a chess section to the profile README. The message is "i play chess sometime
 - A live SVG card at `/api/chess`, in the same style as `now-playing` (466px wide, light translucent box, lowercase title).
 - It shows the final position of the most recent chess.com game of `themy3` (`CHESS_COM_USERNAME`), the opponent and their rating, the result with how it ended, the time control and how long ago it was played.
 - Small pills with the current rapid rating and best puzzle rating. They should read as info, not as a headline.
-- A "challenge me" button. The whole image links to the challenge page.
+- A "challenge me" button. The whole image links to `/api/chess?open`, which redirects (302) to the challenge page.
 
 ## Non-goals and anti-goals
 
@@ -35,13 +35,13 @@ Add a chess section to the profile README. The message is "i play chess sometime
 - If there are no games at all, the card shows an empty board with the text "no games yet", and the button stays.
 - If chess.com is down, the handler returns the existing 500 message, the same as the other endpoints.
 - README gets a new section after the music block:
-  `# and sometimes i play chess ♟️`, the image linked to `https://www.chess.com/play/online/new?opponent=themy3`, and the caption `_still learning — rating is a work in progress. wanna play?_`.
+  `# and sometimes i play chess ♟️`, the image linked to `https://themy3.vercel.app/api/chess?open` (redirects to `https://www.chess.com/play/online/new?opponent=themy3`), and the caption `_still learning — rating is a work in progress. wanna play?_`.
 
 ## Constraints
 
 - Vercel Hobby allows 12 functions. There are 11 now, so `api/chess.ts` takes the last slot.
 - GitHub serves README images through its camo proxy, and an SVG there cannot load external images. Piece images must be inlined as data URIs, not linked to andyruwruw's repo. `GITHUB_CHESS_IMAGES_DIRECTORY_URL` is removed.
-- Caching is the same as the other endpoints (`CACHE_CONTROL_RESPONSE_HEADERS`).
+- Caching: `s-maxage=1800, stale-while-revalidate=86400` (30 minutes at the edge), not the shared 1-second header — the last game changes a few times a day at most.
 
 ## Left to the builder
 

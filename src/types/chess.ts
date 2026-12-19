@@ -60,6 +60,8 @@ export interface ILastGameView {
  */
 export interface IChessCardData {
   game: ILastGameView | null;
+  /** Current rapid rating. */
   rapid?: number;
+  /** Puzzle rating: all-time highest (chess.com has no current one). */
   puzzles?: number;
 }
