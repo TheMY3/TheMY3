@@ -11,12 +11,14 @@ import {
   IAudioFeaturesResponse,
   IConvertedTrackObject,
 } from '../../types/spotify';
+import { Theme } from '../../types/general';
 
 export interface IPlayerProps {
   audioFeatures: IAudioFeaturesResponse;
   duration: number;
   isPlaying: boolean;
   progress: number;
+  theme?: Theme;
   track: IConvertedTrackObject;
 }
 
@@ -27,6 +29,7 @@ export interface IPlayerProps {
  * @param {number} duration Duration of currently playing track in milliseconds.
  * @param {boolean} isPlaying Whether or not the player is currently playing.
  * @param {number} progress Progress of currently playing track in milliseconds.
+ * @param {Theme} theme Palette, light by default.
  * @param {IConvertedTrackObject} track Converted track object.
  * @returns {React.FC} Functional React component.
  */
@@ -35,11 +38,13 @@ export const Player: React.FC<IPlayerProps> = ({
   duration,
   isPlaying,
   progress,
+  theme,
   track,
 }: IPlayerProps) => {
   return (
     <ConvertSVG
       height="125"
+      theme={ theme }
       width="466">
       <Text
         id="title"
@@ -67,8 +72,8 @@ export const Player: React.FC<IPlayerProps> = ({
           style={{
             alignItems: 'center',
             display: 'flex',
-            background: 'rgb(255,255,255,.6)',
-            border: '1px solid rgba(125, 125, 125, .3)',
+            background: 'var(--card-bg)',
+            border: '1px solid var(--card-border)',
             borderRadius: '.3rem',
             margin: '.5rem 0',
             padding: '.6rem',

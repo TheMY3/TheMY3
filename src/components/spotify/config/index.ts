@@ -26,8 +26,8 @@ p {
 }
 
 img:not([src]) {
-  background: #FFF;
-  border: 1px solid #e1e4e8;
+  background: var(--cover-empty);
+  border: 1px solid var(--progress-track);
   border-radius: 6px;
   content: url("data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==");
   mix-blend-mode: normal;
@@ -101,7 +101,7 @@ img:not([src]) {
 
 .progress-bar {
   animation-delay: 550ms;
-  border: 1px solid #e1e4e8;
+  border: 1px solid var(--progress-track);
   border-radius: 4px;
   height: 4px;
   margin: -1px;
@@ -116,7 +116,7 @@ img:not([src]) {
 #progress {
   animation: progress ${duration}ms linear;
   animation-delay: -${progress}ms;
-  background-color: #24292e;
+  background-color: var(--progress);
   height: 6px;
   left: 0;
   position: absolute;
@@ -127,7 +127,7 @@ img:not([src]) {
 
 .paused { 
   animation-play-state: paused !important;
-  background: #e1e4e8 !important;
+  background: var(--progress-track) !important;
 }
 
 @keyframes cover-appear {
@@ -194,19 +194,19 @@ p {
 img:not([src]) {
   content: url("data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==");
   border-radius: 6px;
-  background: #FFF;
-  border: 1px solid #e1e4e8;
+  background: var(--cover-empty);
+  border: 1px solid var(--progress-track);
 }
 
 .track {
   display: flex;
   align-items: center;
   max-width: 250px;
-  background: rgb(255,255,255,.6);
+  background: var(--card-bg);
   border-radius: .3rem;
   margin: 0rem .5rem 1rem;
   padding: .7rem;
-  border: 1px solid rgb(0,0,0,.1);
+  border: 1px solid var(--track-border);
 }
 
 .track .details {

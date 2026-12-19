@@ -2,11 +2,18 @@
 import React from 'react';
 
 // Local Imports
-import { CONVERT_SVG_CSS } from './config';
+import {
+  CONVERT_SVG_CSS,
+  themeVariables,
+} from './config';
+
+// Types
+import { Theme } from '../../types/general';
 
 interface IConvertSVGParameters {
   children: React.ReactNode;
   height: string;
+  theme?: Theme;
   width: string;
 }
 
@@ -16,14 +23,17 @@ interface IConvertSVGParameters {
  *
  * @param {string} width Width of the component.
  * @param {string} height Height of the component.
+ * @param {Theme} theme Palette to declare, light by default.
  * @returns {React.FC} Functional React component.
  */
 const ConvertSVG: React.StatelessComponent<{
   height: string,
+  theme?: Theme,
   width: string,
 }> = ({
   children,
   height,
+  theme = 'light',
   width,
 }: IConvertSVGParameters) => (
   <svg
@@ -37,7 +47,7 @@ const ConvertSVG: React.StatelessComponent<{
       height={height}>
       <div {...{ xmlns: "http://www.w3.org/1999/xhtml" }}>
         <style>
-          { CONVERT_SVG_CSS }
+          { CONVERT_SVG_CSS + themeVariables(theme) }
         </style>
         { children }
       </div>

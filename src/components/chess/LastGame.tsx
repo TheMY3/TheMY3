@@ -15,6 +15,7 @@ import {
   IChessCardData,
   Piece,
 } from '../../types/chess';
+import { Theme } from '../../types/general';
 
 /**
  * Shown when there are no games.
@@ -41,9 +42,10 @@ const ChessBoard = ({ board }: { board: Board }) => (
  * Card with the final position of my last chess.com game and an invite to play.
  *
  * @param {IChessCardData} data Card data.
+ * @param {Theme} theme Palette, light by default.
  * @returns {React.FC} Functional React component.
  */
-export const LastGame: React.FC<{ data: IChessCardData }> = ({ data }) => {
+export const LastGame: React.FC<{ data: IChessCardData, theme?: Theme }> = ({ data, theme }) => {
   const { game, rapid, puzzles } = data;
   const board = game ? game.board : EMPTY_BOARD;
   const pieces = Array.from(new Set(
@@ -53,6 +55,7 @@ export const LastGame: React.FC<{ data: IChessCardData }> = ({ data }) => {
   return (
     <ConvertSVG
       height="190"
+      theme={ theme }
       width="466">
       <div id="chess">
         <Text

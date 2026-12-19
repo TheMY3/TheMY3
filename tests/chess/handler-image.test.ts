@@ -17,3 +17,12 @@ test('renders the card as an SVG with the 30-minute cache header', async () => {
   expect(setHeader).toHaveBeenCalledWith('Cache-Control', 's-maxage=1800, stale-while-revalidate=86400');
   expect(send.mock.calls[0][0]).toMatch(/^<svg/);
 });
+
+test('?theme=dark renders the dark card', async () => {
+  const send = jest.fn();
+  const res = { setHeader: jest.fn(), send } as unknown as VercelResponse;
+
+  await handler({ url: '/api/chess?theme=dark', query: { theme: 'dark' } } as unknown as VercelRequest, res);
+
+  expect(send.mock.calls[0][0]).toContain('#161b22');
+});

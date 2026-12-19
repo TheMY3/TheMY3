@@ -7,3 +7,8 @@ export interface ISVGPath {
   transform?: string;
   type: string;
 }
+
+/**
+ * Colour theme a card is drawn for (GitHub light or dark).
+ */
+export type Theme = 'light' | 'dark';

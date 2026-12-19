@@ -11,8 +11,10 @@ import Text from '../general/Text';
 
 // Types
 import { IConvertedTrackObject } from '../../types/spotify';
+import { Theme } from '../../types/general';
 
 export interface ITopPlayedProps {
+  theme?: Theme;
   trackLists: IConvertedTrackObject[][];
 }
 
@@ -20,15 +22,18 @@ export interface ITopPlayedProps {
  * Displays three lists of tracks.
  *
  * @param {IConvertedTrackObject[][]} trackLists List of lists of tracks to display.
+ * @param {Theme} theme Palette, light by default.
  * @returns {React.FC} Functional React component.
  */
 export const TopPlayed: React.FC<ITopPlayedProps> = ({
+  theme,
   trackLists,
 }: ITopPlayedProps) => {
   return (
     <ConvertSVG
       width="800"
-      height="493">
+      height="493"
+      theme={ theme }>
       <div className="top-played-wrapper">
         {trackLists.map((list, term) => (
           <div
