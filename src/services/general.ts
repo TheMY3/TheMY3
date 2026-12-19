@@ -3,6 +3,7 @@ import { VercelResponse } from '@vercel/node';
 import fetch from 'node-fetch';
 
 // Local Imports
+import { Theme } from '../types/general';
 import {
   IMAGE_RESPONSE_HEADERS,
   CACHE_CONTROL_RESPONSE_HEADERS,
@@ -69,3 +70,13 @@ export const timeAgo = (endTimeSec: number, nowMs: number): string => {
   }
   return ago(Math.floor(days / 365), 'year');
 };
+
+/**
+ * Reads ?theme from a request: "dark" draws the dark palette, anything else light.
+ *
+ * @param {{ query?: Record<string, unknown> }} req Request (only the query is read).
+ * @returns {Theme} Theme to draw.
+ */
+export const getTheme = (req: { query?: Record<string, unknown> }): Theme => (
+  req.query?.theme === 'dark' ? 'dark' : 'light'
+);
