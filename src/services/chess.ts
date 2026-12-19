@@ -1,6 +1,13 @@
+// Packages
+import axios from 'axios';
+
 // Types
 import {
   Board,
+  IChessCardData,
+  IChessGame,
+  IChessStats,
+  Outcome,
   Piece,
   Side,
 } from '../types/chess';
@@ -73,6 +80,19 @@ const LOSS_TEXT: Record<string, string> = {
 };
 
 /**
+ * Whether my result code is a win, a draw or a loss.
+ *
+ * @param {string} mine My chess.com result code.
+ * @returns {Outcome} Outcome from my side.
+ */
+export const getOutcome = (mine: string): Outcome => {
+  if (mine === 'win') {
+    return 'win';
+  }
+  return mine in DRAW_TEXT ? 'draw' : 'loss';
+};
+
+/**
  * Describes a game result from my side.
  *
  * @param {string} mine My chess.com result code.
@@ -80,10 +100,14 @@ const LOSS_TEXT: Record<string, string> = {
  * @returns {string} Short lowercase description.
  */
 export const describeResult = (mine: string, theirs: string): string => {
-  if (mine === 'win') {
-    return WIN_TEXT[theirs] ?? 'won';
+  switch (getOutcome(mine)) {
+    case 'win':
+      return WIN_TEXT[theirs] ?? 'won';
+    case 'draw':
+      return DRAW_TEXT[mine];
+    default:
+      return LOSS_TEXT[mine] ?? 'lost';
   }
-  return DRAW_TEXT[mine] ?? LOSS_TEXT[mine] ?? 'lost';
 };
 
 /**
@@ -130,4 +154,76 @@ export const timeAgo = (endTimeSec: number, nowMs: number): string => {
     return ago(Math.floor(days / 30), 'month');
   }
   return ago(Math.floor(days / 365), 'year');
+};
+
+/**
+ * Builds what the card shows from raw chess.com data.
+ *
+ * @param {IChessGame[]} games Games of the newest archive month.
+ * @param {IChessStats} stats Player stats.
+ * @param {string} username My chess.com username (any case).
+ * @param {number} nowMs Current time, unix milliseconds.
+ * @returns {IChessCardData} Card data; game is null when there are no games.
+ */
+export const toCardData = (
+  games: IChessGame[],
+  stats: IChessStats,
+  username: string,
+  nowMs: number,
+): IChessCardData => {
+  const pills = {
+    rapid: stats.chess_rapid?.last.rating,
+    puzzles: stats.tactics?.highest.rating,
+  };
+
+  if (!games.length) {
+    return { game: null, ...pills };
+  }
+
+  const last = games.reduce((a, b) => (b.end_time > a.end_time ? b : a));
+  const side: Side = last.black.username.toLowerCase() === username.toLowerCase()
+    ? 'black'
+    : 'white';
+  const me = last[side];
+  const opponent = last[side === 'white' ? 'black' : 'white'];
+
+  return {
+    game: {
+      board: orientBoard(parseFen(last.fen), side),
+      opponent: opponent.username,
+      opponentRating: opponent.rating,
+      result: describeResult(me.result, opponent.result),
+      outcome: getOutcome(me.result),
+      timeControl: formatTimeControl(last.time_control),
+      ago: timeAgo(last.end_time, nowMs),
+    },
+    ...pills,
+  };
+};
+
+const CHESS_API = 'https://api.chess.com/pub/player';
+
+const http = axios.create({
+  timeout: 5000,
+  headers: { 'User-Agent': 'themy3-readme-widget' },
+});
+
+/**
+ * Fetches my newest games and stats from chess.com and builds the card data.
+ *
+ * @param {string} username chess.com username.
+ * @returns {Promise<IChessCardData>} Card data.
+ */
+export const getChessCardData = async (username: string): Promise<IChessCardData> => {
+  const user = encodeURIComponent(username.toLowerCase());
+  const [{ data: { archives } }, { data: stats }] = await Promise.all([
+    http.get<{ archives: string[] }>(`${CHESS_API}/${user}/games/archives`),
+    http.get<IChessStats>(`${CHESS_API}/${user}/stats`),
+  ]);
+
+  const games: IChessGame[] = archives.length
+    ? (await http.get<{ games: IChessGame[] }>(archives[archives.length - 1])).data.games
+    : [];
+
+  return toCardData(games, stats, username, Date.now());
 };
