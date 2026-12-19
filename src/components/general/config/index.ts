@@ -89,7 +89,7 @@ export const THEMES: Record<Theme, Record<string, string>> = {
 };
 
 /**
- * CSS declaring a theme's palette for the whole card.
+ * CSS declaring a theme's palette and the default text colour for the whole card.
  *
  * @param {Theme} theme Theme to declare.
  * @returns {string} CSS rule with the variables.
