@@ -13,6 +13,18 @@ hello! here's a little about me:
   <img src="https://themy3.vercel.app/api/top-played">
 </p>
 
+# and sometimes i play chess ♟️
+
+<p align="center">
+  <a href="https://themy3.vercel.app/api/chess?open">
+    <img src="https://themy3.vercel.app/api/chess">
+  </a>
+</p>
+
+<p align="center">
+  <i>still learning — rating is a work in progress. wanna play?</i>
+</p>
+
 # and also i like coding 👨‍💻
 
 These are some major technologies that I use or have worked on in the past:
