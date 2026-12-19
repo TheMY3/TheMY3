@@ -1,8 +1,10 @@
 import { renderToString } from 'react-dom/server';
 
+import { Theme } from '../src/types/general';
+
 import ConvertSVG from '../src/components/general/ConvertSVG';
 
-const render = (theme?: 'light' | 'dark') => renderToString(ConvertSVG({
+const render = (theme?: Theme) => renderToString(ConvertSVG({
   width: '1',
   height: '1',
   theme,

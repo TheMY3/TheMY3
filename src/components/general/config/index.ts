@@ -44,12 +44,9 @@ export const AUTH_CSS = `
  * Text color options for Text component.
  */
  export const TEXT_COLORS: object = {
-  default: 'var(--text, black)',
-  'grey-lighter': '#999999',
-  'gray-light': '#e1e4e8',
-  gray: 'var(--text-muted, #586069)',
-  'gray-dark': 'var(--text-strong, #24292e)',
-  'standard': 'var(--text-title, rgba(115, 115, 115, .8))',
+  default: 'var(--text)',
+  gray: 'var(--text-muted)',
+  standard: 'var(--text-title)',
 };
 
 /**

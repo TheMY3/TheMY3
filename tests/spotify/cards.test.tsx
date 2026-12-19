@@ -1,5 +1,7 @@
 import { renderToString } from 'react-dom/server';
 
+import { Theme } from '../../src/types/general';
+
 import { Player } from '../../src/components/spotify/NowPlaying';
 import { TopPlayed } from '../../src/components/spotify/TopPlayed';
 import { IConvertedTrackObject } from '../../src/types/spotify';
@@ -11,7 +13,7 @@ const track: IConvertedTrackObject = {
   href: '#',
 };
 
-const player = (theme?: 'light' | 'dark') => renderToString(Player({
+const player = (theme?: Theme) => renderToString(Player({
   audioFeatures: null,
   duration: 1000,
   isPlaying: false,
@@ -20,7 +22,7 @@ const player = (theme?: 'light' | 'dark') => renderToString(Player({
   theme,
 }));
 
-const topPlayed = (theme?: 'light' | 'dark') => renderToString(TopPlayed({
+const topPlayed = (theme?: Theme) => renderToString(TopPlayed({
   trackLists: [[track]],
   theme,
 }));

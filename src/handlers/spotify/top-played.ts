@@ -14,6 +14,7 @@ import {
 } from '../../services/spotify';
 import {
   ERROR_MESSAGE_500,
+  TOP_PLAYED_CACHE_CONTROL,
   SPOTIFY_DATA_SOURCES,
   SPOTIFY_TIME_RANGE_KEYS,
 } from '../../config';
@@ -66,7 +67,7 @@ export default async function (req: VercelRequest, res: VercelResponse) {
     );
 
     // Hey! I'm returning an image!
-    convertToImageResponse(res);
+    convertToImageResponse(res, TOP_PLAYED_CACHE_CONTROL);
 
     // Generating the component and rendering it
     const text: string = renderToString(
