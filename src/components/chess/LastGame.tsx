@@ -3,13 +3,17 @@ import React from 'react';
 
 // Local Imports
 import ConvertSVG from '../general/ConvertSVG';
-import { LAST_GAME_CSS } from './config';
-import { PIECE_IMAGES } from './pieces';
+import Text from '../general/Text';
+import {
+  LAST_GAME_CSS,
+  PIECES_CSS,
+} from './config';
 
 // Types
 import {
   Board,
   IChessCardData,
+  Piece,
 } from '../../types/chess';
 
 /**
@@ -27,10 +31,8 @@ const ChessBoard = ({ board }: { board: Board }) => (
   <div className="board">
     {board.map((row, r) => row.map((piece, f) => (
       <div
-        className={ `square ${(r + f) % 2 ? 'dark' : 'light'}` }
-        key={ `${r}-${f}` }>
-        {piece && <img src={ PIECE_IMAGES[piece] } />}
-      </div>
+        className={ `square ${(r + f) % 2 ? 'dark' : 'light'}${piece ? ` piece-${piece}` : ''}` }
+        key={ `${r}-${f}` } />
     )))}
   </div>
 );
@@ -43,16 +45,24 @@ const ChessBoard = ({ board }: { board: Board }) => (
  */
 export const LastGame: React.FC<{ data: IChessCardData }> = ({ data }) => {
   const { game, rapid, puzzles } = data;
+  const board = game ? game.board : EMPTY_BOARD;
+  const pieces = Array.from(new Set(board.flat().filter(Boolean))) as Piece[];
 
   return (
     <ConvertSVG
-      height="180"
+      height="190"
       width="466">
       <div id="chess">
-        <div id="title">last game i played</div>
+        <Text
+          id="title"
+          color="standard"
+          size="title"
+          weight="bold">
+          last game i played
+        </Text>
 
         <div className="box">
-          <ChessBoard board={ game ? game.board : EMPTY_BOARD } />
+          <ChessBoard board={ board } />
 
           <div className="meta">
             {game ? (
@@ -79,7 +89,7 @@ export const LastGame: React.FC<{ data: IChessCardData }> = ({ data }) => {
       </div>
 
       <style>
-        { LAST_GAME_CSS }
+        { LAST_GAME_CSS + PIECES_CSS(pieces) }
       </style>
     </ConvertSVG>
   );

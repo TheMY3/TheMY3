@@ -7,7 +7,7 @@ test('?open redirects to a new game against me without fetching anything', async
   const end = jest.fn();
   const res = { writeHead, end } as unknown as VercelResponse;
 
-  await handler({ url: '/api/chess?open' } as VercelRequest, res);
+  await handler({ url: '/api/chess?open', query: { open: '' } } as unknown as VercelRequest, res);
 
   expect(writeHead).toHaveBeenCalledWith(302, {
     Location: 'https://www.chess.com/play/online/new?opponent=themy3',

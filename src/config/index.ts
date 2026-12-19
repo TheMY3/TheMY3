@@ -8,6 +8,12 @@ dotenv.config();
 export const CHESS_COM_USERNAME = process.env.CHESS_COM_USERNAME || 'themy3';
 
 /**
+ * The last game changes a few times a day at most: let the edge cache keep it
+ * for 30 minutes instead of calling chess.com on every README view.
+ */
+export const CHESS_CACHE_CONTROL = 's-maxage=1800, stale-while-revalidate=86400';
+
+/**
  * Where a click on the chess card goes: a new game against me.
  */
 export const CHESS_CHALLENGE_URL = `https://www.chess.com/play/online/new?opponent=${CHESS_COM_USERNAME}`;

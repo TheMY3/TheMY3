@@ -12,10 +12,14 @@ import {
  * Sets headers for Response object to return an image.
  *
  * @param {VercelResponse} res Response to request.
+ * @param {string} cacheControl Cache-Control value, defaults to the shared one.
  */
-export const convertToImageResponse = (res: VercelResponse) =>{
+export const convertToImageResponse = (
+  res: VercelResponse,
+  cacheControl: string = CACHE_CONTROL_RESPONSE_HEADERS[1],
+) => {
   res.setHeader(...IMAGE_RESPONSE_HEADERS);
-  res.setHeader(...CACHE_CONTROL_RESPONSE_HEADERS);
+  res.setHeader(CACHE_CONTROL_RESPONSE_HEADERS[0], cacheControl);
 }
 
 /**
@@ -29,4 +33,39 @@ export const getImageData = async (imageUrl: string) => {
     const buff: ArrayBuffer = await (await fetch(imageUrl)).arrayBuffer();
     return `data:image/jpeg;base64,${Buffer.from(buff).toString('base64')}`;
   }
+};
+
+/**
+ * One day in milliseconds.
+ */
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Plural helper: "1 day ago", "3 days ago".
+ */
+const ago = (count: number, unit: string): string => `${count} ${unit}${count === 1 ? '' : 's'} ago`;
+
+/**
+ * How long ago a game ended, in plain words.
+ *
+ * @param {number} endTimeSec Game end time, unix seconds.
+ * @param {number} nowMs Current time, unix milliseconds.
+ * @returns {string} "today", "yesterday", "3 days ago", "2 months ago"...
+ */
+export const timeAgo = (endTimeSec: number, nowMs: number): string => {
+  const days = (nowMs - endTimeSec * 1000) / DAY_MS;
+
+  if (days < 1) {
+    return 'today';
+  }
+  if (days < 2) {
+    return 'yesterday';
+  }
+  if (days < 30) {
+    return ago(Math.floor(days), 'day');
+  }
+  if (days < 365) {
+    return ago(Math.floor(days / 30), 'month');
+  }
+  return ago(Math.floor(days / 365), 'year');
 };

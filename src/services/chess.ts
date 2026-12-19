@@ -1,6 +1,9 @@
 // Packages
 import axios from 'axios';
 
+// Local Imports
+import { timeAgo } from './general';
+
 // Types
 import {
   Board,
@@ -124,38 +127,6 @@ export const formatTimeControl = (timeControl: string): string => {
   return `${Number(base) / 60}+${increment}`;
 };
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-/**
- * Plural helper: "1 day ago", "3 days ago".
- */
-const ago = (count: number, unit: string): string => `${count} ${unit}${count === 1 ? '' : 's'} ago`;
-
-/**
- * How long ago a game ended, in plain words.
- *
- * @param {number} endTimeSec Game end time, unix seconds.
- * @param {number} nowMs Current time, unix milliseconds.
- * @returns {string} "today", "yesterday", "3 days ago", "2 months ago"...
- */
-export const timeAgo = (endTimeSec: number, nowMs: number): string => {
-  const days = (nowMs - endTimeSec * 1000) / DAY_MS;
-
-  if (days < 1) {
-    return 'today';
-  }
-  if (days < 2) {
-    return 'yesterday';
-  }
-  if (days < 30) {
-    return ago(Math.floor(days), 'day');
-  }
-  if (days < 365) {
-    return ago(Math.floor(days / 30), 'month');
-  }
-  return ago(Math.floor(days / 365), 'year');
-};
-
 /**
  * Builds what the card shows from raw chess.com data.
  *
@@ -171,13 +142,11 @@ export const toCardData = (
   username: string,
   nowMs: number,
 ): IChessCardData => {
-  const pills = {
-    rapid: stats.chess_rapid?.last.rating,
-    puzzles: stats.tactics?.highest.rating,
-  };
+  const rapid = stats.chess_rapid?.last.rating;
+  const puzzles = stats.tactics?.highest.rating;
 
   if (!games.length) {
-    return { game: null, ...pills };
+    return { game: null, rapid, puzzles };
   }
 
   const last = games.reduce((a, b) => (b.end_time > a.end_time ? b : a));
@@ -197,7 +166,8 @@ export const toCardData = (
       timeControl: formatTimeControl(last.time_control),
       ago: timeAgo(last.end_time, nowMs),
     },
-    ...pills,
+    rapid,
+    puzzles,
   };
 };
 

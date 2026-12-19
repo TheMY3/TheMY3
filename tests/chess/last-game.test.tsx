@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 
 import { LastGame } from '../../src/components/chess/LastGame';
+import { PIECE_IMAGES } from '../../src/components/chess/pieces';
 import { parseFen } from '../../src/services/chess';
 import { IChessCardData } from '../../src/types/chess';
 
@@ -29,8 +30,17 @@ test('renders the last game with pills and the invite', () => {
   expect(html).toContain('rapid 462');
   expect(html).toContain('puzzles 1441');
   expect(html).toContain('challenge me');
-  // 8 pieces on the board, each an inlined image
-  expect(html.match(/<img/g)).toHaveLength(8);
+  // 8 pieces on the board, drawn by class
+  expect(html.match(/piece-[wb][KQRBNP]/g).length).toBeGreaterThanOrEqual(8);
+});
+
+test('sends each used piece image once, and only the used ones', () => {
+  const html = renderToString(LastGame({ data }));
+
+  // wQ is on the board twice, its image is in the output once
+  expect(html.split(PIECE_IMAGES.wQ).length - 1).toBe(1);
+  // no black queen on the board
+  expect(html).not.toContain(PIECE_IMAGES.bQ);
 });
 
 test('loads nothing from outside the SVG', () => {
@@ -45,5 +55,5 @@ test('no games: empty board, no pills, invite kept', () => {
   expect(html).toContain('no games yet');
   expect(html).toContain('challenge me');
   expect(html).not.toContain('rapid');
-  expect(html).not.toContain('<img');
+  expect(html).not.toContain('data:image/svg+xml');
 });

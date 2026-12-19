@@ -1,24 +1,30 @@
+// Local Imports
+import { PIECE_IMAGES } from '../pieces';
+import {
+  TEXT_COLORS,
+  TEXT_FONT_FAMILIES,
+} from '../../general/config';
+
+// Types
+import { Piece } from '../../../types/chess';
+
 /**
  * Board size in pixels.
  */
-export const BOARD_SIZE = 120;
+const BOARD_SIZE = 120;
 
 /**
  * Style for LastGame component. Box look matches NowPlaying.
  */
 export const LAST_GAME_CSS = `
 #chess {
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
-  color: #24292e;
+  font-family: ${TEXT_FONT_FAMILIES['default']};
+  color: ${TEXT_COLORS['gray-dark']};
   padding: 0 4px;
 }
 
 #title {
-  color: rgba(115, 115, 115, .8);
-  font-size: 18px;
-  font-weight: 600;
   margin: .5rem;
-  text-align: center;
 }
 
 .box {
@@ -45,14 +51,13 @@ export const LAST_GAME_CSS = `
   height: ${BOARD_SIZE / 8}px;
 }
 
-.square img {
-  display: block;
-  width: 100%;
-  height: 100%;
+.square {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
-.light { background: #ebecd0; }
-.dark { background: #779556; }
+.light { background-color: #ebecd0; }
+.dark { background-color: #779556; }
 
 .meta {
   display: flex;
@@ -67,7 +72,7 @@ export const LAST_GAME_CSS = `
 .muted { color: #888; font-size: 12px; font-weight: 400; }
 .win { color: #5d9948; font-weight: 600; }
 .loss { color: #b33430; }
-.draw { color: #586069; }
+.draw { color: ${TEXT_COLORS['gray']}; }
 
 .pill {
   display: inline-block;
@@ -91,3 +96,14 @@ export const LAST_GAME_CSS = `
   box-shadow: 0 2px 0 #45753c;
 }
 `;
+
+/**
+ * One CSS rule per piece type on the board, so each image is sent once
+ * however many times the piece appears.
+ *
+ * @param {Piece[]} pieces Piece types to include.
+ * @returns {string} CSS rules for .piece-<type>.
+ */
+export const PIECES_CSS = (pieces: Piece[]): string => pieces
+  .map((piece) => `.piece-${piece} { background-image: url("${PIECE_IMAGES[piece]}"); }`)
+  .join('\n');

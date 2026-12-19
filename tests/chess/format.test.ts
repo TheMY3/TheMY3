@@ -1,8 +1,8 @@
 import {
   describeResult,
   formatTimeControl,
-  timeAgo,
 } from '../../src/services/chess';
+import { timeAgo } from '../../src/services/general';
 
 describe('describeResult', () => {
   test.each([
