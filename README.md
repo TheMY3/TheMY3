@@ -5,19 +5,28 @@ hello! here's a little about me:
 <!-- Nothing weird to see here -->
 <p align="center">
   <a href="https://themy3.vercel.app/api/now-playing?open">
-    <img src="https://themy3.vercel.app/api/now-playing">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/now-playing?theme=dark">
+      <img src="https://themy3.vercel.app/api/now-playing">
+    </picture>
   </a>
 </p>
 
 <p align="center">
-  <img src="https://themy3.vercel.app/api/top-played">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/top-played?theme=dark">
+    <img src="https://themy3.vercel.app/api/top-played">
+  </picture>
 </p>
 
 # and sometimes i play chess ♟️
 
 <p align="center">
   <a href="https://themy3.vercel.app/api/chess?open">
-    <img src="https://themy3.vercel.app/api/chess">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/chess?theme=dark">
+      <img src="https://themy3.vercel.app/api/chess">
+    </picture>
   </a>
 </p>
 
