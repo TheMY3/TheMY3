@@ -33,6 +33,9 @@ describe('formatTimeControl', () => {
     ['180', '3+0'],
     ['60+1', '1+1'],
     ['1/86400', 'daily'],
+    ['20+1', '20s+1'],
+    ['30', '30s+0'],
+    ['90', '90s+0'],
   ])('%s → %s', (tc, expected) => {
     expect(formatTimeControl(tc)).toBe(expected);
   });

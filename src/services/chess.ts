@@ -117,7 +117,8 @@ export const describeResult = (mine: string, theirs: string): string => {
 };
 
 /**
- * Formats a chess.com time control: "600+5" → "10+5", "1/86400" → "daily".
+ * Formats a chess.com time control: "600+5" → "10+5", "20+1" → "20s+1",
+ * "1/86400" → "daily".
  *
  * @param {string} timeControl chess.com time control.
  * @returns {string} Minutes + increment, or "daily".
@@ -127,7 +128,10 @@ export const formatTimeControl = (timeControl: string): string => {
     return 'daily';
   }
   const [base, increment = '0'] = timeControl.split('+');
-  return `${Number(base) / 60}+${increment}`;
+  const seconds = Number(base);
+  // Whole minutes as chess.com shows them; anything else in seconds ("20s+1").
+  const shown = seconds % 60 === 0 ? `${seconds / 60}` : `${seconds}s`;
+  return `${shown}+${increment}`;
 };
 
 /**
