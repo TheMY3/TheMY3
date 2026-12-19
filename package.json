@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "vercel dev",
-    "lint": "eslint . --ext .ts,.tsx --fix"
+    "lint": "eslint . --ext .ts,.tsx --fix",
+    "test": "jest"
   },
   "repository": {
     "type": "git",
@@ -24,10 +25,12 @@
     "react-dom": "^16.13.1"
   },
   "devDependencies": {
+    "@types/jest": "^27.5.2",
     "@typescript-eslint/eslint-plugin": "^5.10.0",
     "@typescript-eslint/parser": "^5.10.0",
     "eslint": "^7.32.0",
     "jest": "^27.4.7",
+    "ts-jest": "^27.1.5",
     "typescript": "^3.9.10"
   }
 }
