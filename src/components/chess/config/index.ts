@@ -1,9 +1,6 @@
 // Local Imports
 import { PIECE_IMAGES } from '../pieces';
-import {
-  TEXT_COLORS,
-  TEXT_FONT_FAMILIES,
-} from '../../general/config';
+import { TEXT_FONT_FAMILIES } from '../../general/config';
 
 // Types
 import { Piece } from '../../../types/chess';
@@ -19,7 +16,7 @@ const BOARD_SIZE = 120;
 export const LAST_GAME_CSS = `
 #chess {
   font-family: ${TEXT_FONT_FAMILIES['default']};
-  color: ${TEXT_COLORS['gray-dark']};
+  color: var(--text-strong);
   padding: 0 4px;
 }
 
@@ -30,8 +27,8 @@ export const LAST_GAME_CSS = `
 .box {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, .6);
-  border: 1px solid rgba(125, 125, 125, .3);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: .3rem;
   padding: .6rem;
 }
@@ -69,19 +66,19 @@ export const LAST_GAME_CSS = `
 }
 
 .opponent { font-size: 14px; font-weight: 600; }
-.muted { color: #888; font-size: 12px; font-weight: 400; }
-.win { color: #5d9948; font-weight: 600; }
-.loss { color: #b33430; }
-.draw { color: ${TEXT_COLORS['gray']}; }
+.muted { color: var(--text-faint); font-size: 12px; font-weight: 400; }
+.win { color: var(--win); font-weight: 600; }
+.loss { color: var(--loss); }
+.draw { color: var(--text-muted); }
 
 .pill {
   display: inline-block;
-  border: 1px solid rgba(125, 125, 125, .3);
+  border: 1px solid var(--card-border);
   border-radius: 10px;
   padding: 0 8px;
   margin-right: 4px;
   font-size: 11px;
-  color: #666;
+  color: var(--pill-text);
 }
 
 .button {

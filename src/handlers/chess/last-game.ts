@@ -7,7 +7,10 @@ import { renderToString } from 'react-dom/server';
 
 // Local Imports
 import { getChessCardData } from '../../services/chess';
-import { convertToImageResponse } from '../../services/general';
+import {
+  convertToImageResponse,
+  getTheme,
+} from '../../services/general';
 import {
   CHESS_CACHE_CONTROL,
   CHESS_CHALLENGE_URL,
@@ -31,5 +34,5 @@ export default async function (req: VercelRequest, res: VercelResponse) {
   const data = await getChessCardData(CHESS_COM_USERNAME);
 
   convertToImageResponse(res, CHESS_CACHE_CONTROL);
-  return res.send(renderToString(LastGame({ data })));
+  return res.send(renderToString(LastGame({ data, theme: getTheme(req) })));
 }

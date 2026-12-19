@@ -57,3 +57,8 @@ test('no games: empty board, no pills, invite kept', () => {
   expect(html).not.toContain('rapid');
   expect(html).not.toContain('data:image/svg+xml');
 });
+
+test('dark theme draws the dark palette, default stays light', () => {
+  expect(renderToString(LastGame({ data, theme: 'dark' }))).toContain('#161b22');
+  expect(renderToString(LastGame({ data }))).not.toContain('#161b22');
+});
