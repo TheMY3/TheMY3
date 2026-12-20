@@ -20,3 +20,7 @@ test('default is the light palette', () => {
   expect(html).toContain('--card-bg:rgba(255, 255, 255, .6)');
   expect(html).not.toContain('#161b22');
 });
+
+test('the root paints nothing itself, so icons inside keep SVG\'s default black fill', () => {
+  expect(render()).not.toMatch(/^<svg[^>]*\sfill=/);
+});

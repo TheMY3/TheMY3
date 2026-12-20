@@ -21,6 +21,29 @@ test('every icon is shown in some set', () => {
   Object.keys(PATHS).forEach((key) => expect(allKeys).toContain(key));
 });
 
+// Shapes with no fill or stroke of their own or from an ancestor: SVG draws
+// them black by default.
+const defaultBlackShapes = (html: string): number => {
+  const stack: { paints: boolean, hidden: boolean }[] = [];
+  let count = 0;
+  (html.match(/<\/?[a-zA-Z]+[^>]*>/g) ?? []).forEach((tag) => {
+    if (tag.startsWith('</')) {
+      stack.pop();
+      return;
+    }
+    const name = (tag.match(/^<([a-zA-Z]+)/) ?? [])[1];
+    const parent = stack[stack.length - 1] ?? { paints: false, hidden: false };
+    const own = /\s(fill|stroke)="(?!none)[^"]+"/.test(tag);
+    const node = {
+      paints: parent.paints || own,
+      hidden: parent.hidden || /^(defs|mask|clipPath|pattern|symbol)$/.test(name),
+    };
+    if (/^(path|rect|circle|ellipse|polygon|polyline)$/.test(name) && !node.hidden && !node.paints) count += 1;
+    if (!tag.endsWith('/>')) stack.push(node);
+  });
+  return count;
+};
+
 // WCAG contrast ratio between two hex colours
 const contrast = (hex: string, against: string): number => {
   const lum = (h: string) => {
@@ -41,15 +64,13 @@ test('an icon with only dark colours marks them as ink, so the dark theme can li
     if (html.includes('class="ink') || html.includes('class="light-tile"')) return false;
     const colours = (html.match(/(?:fill|stroke|stop-color)="#[0-9a-fA-F]{3,6}"/g) ?? [])
       .map((attr) => attr.split('"')[1]);
+    if (defaultBlackShapes(html) > 0) colours.push('#000');
     // below ~1.6:1 a colour is effectively invisible on the tile
     return colours.length > 0 && colours.every((c) => contrast(c, tile) < 1.6);
   });
   expect(unmarked).toEqual([]);
 });
 
-test('icons say what they fill: ConvertSVG sets fill="none", which an unfilled path inherits', () => {
-  expect(failing((html) => !/(fill|stroke)="(#|url)/.test(html) && !html.includes('<image'))).toEqual([]);
-});
 
 test('icons that use xlink declare its namespace, or the whole image fails to load', () => {
   expect(failing((html) => html.includes('xlink:') && !html.includes('xmlns:xlink'))).toEqual([]);

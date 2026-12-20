@@ -21,7 +21,8 @@ and give the rows the same light/dark treatment as the chess and Spotify cards.
   AeroSpace, Ghostty, VS Code, Vim. Moved to the past row: Go (no Go code in any
   repo), jQuery, Bootstrap, PostgreSQL, MongoDB, SQLite, DigitalOcean (droplet
   removed 2026-10), Fedora, Hyprland, Arch, Neovim, Sublime, Codex, Windsurf,
-  Copilot. Removed unused icons: Git, Sway.
+  Copilot. Removed unused icons: Git, Sway. `neovim.tsx` held the Vim logo;
+  replaced with Neovim's.
 - **One endpoint, `/api/skills?set=<name>&theme=dark`.** Replaces nine
   functions (Vercel Hobby allows 12; now 4 used). Unknown set is a 404. Rows
   are cached a day: they only change with a deploy, which purges Vercel's
@@ -48,9 +49,13 @@ and give the rows the same light/dark treatment as the chess and Spotify cards.
 - Ids are unique across all icons (PhpStorm, Python and SQLite shared
   `linearGradient-*`; now prefixed); every icon is 70x70.
 - No card's CSS styles the `theme-*` wrapper itself.
-- Every icon declares a fill (`ConvertSVG` sets `fill="none"`, which unfilled
-  paths inherit) and declares `xmlns:xlink` if it uses xlink (else the whole
-  image fails to parse).
+- Icons declare `xmlns:xlink` if they use xlink (else the whole image fails
+  to parse).
+- `ConvertSVG`'s root sets no `fill`. It used to set `fill="none"` (from the
+  original template), which every unfilled icon path inherited: the HTML/CSS
+  wordmarks, PhpStorm's black square, the Vim/Go/PostgreSQL outlines had never
+  shown. Unfilled shapes now draw SVG's default black, and the ink check counts
+  them as black.
 - README links every set in both themes and no unknown set.
 
 ## Sources
