@@ -1,9 +1,14 @@
+import React from 'react';
+
+import Aerospace from './aerospace';
+import Alpinejs from './alpinejs';
 import Ansible from './ansible';
 import Arch from './arch';
 import AWS from './aws';
 import Bash from './bash';
 import Bootstrap from './bootstrap';
 import CentOS from './centos';
+import Circleci from './circleci';
 import Claude from './claude';
 import Cloudflare from './cloudflare';
 import Codex from './codex';
@@ -12,7 +17,8 @@ import CSS from './css';
 import Digitalocean from './digitalocean';
 import Docker from './docker';
 import Fedora from './fedora';
-import Git from './git';
+import Ghostty from './ghostty';
+import Githubactions from './githubactions';
 import Golang from './golang';
 import HTML from './html';
 import Hyprland from './hyprland';
@@ -22,35 +28,44 @@ import Kubernetes from './kubernetes';
 import Laravel from './laravel';
 import Linode from './linode';
 import Lua from './lua';
+import Macos from './macos';
 import Manticore from './manticore';
+import Mariadb from './mariadb';
+import Meilisearch from './meilisearch';
 import Mongodb from './mongodb';
 import Mysql from './mysql';
 import Neovim from './neovim';
 import Nginx from './nginx';
+import PHP from './php';
 import Phpstorm from './phpstorm';
 import Postgresql from './postgresql';
-import PHP from './php';
 import Python from './python';
 import Redis from './redis';
 import Sqlite from './sqlite';
 import Sublime from './sublime';
-import Sway from './sway';
+import Tailwind from './tailwind';
 import Terraform from './terraform';
+import Typescript from './typescript';
 import Ubuntu from './ubuntu';
 import Vercel from './vercel';
+import Vim from './vim';
+import Vscode from './vscode';
 import Vue from './vue';
 import Windsurf from './windsurf';
 import Zsh from './zsh';
 
 // @link https://svg2jsx.com/
 // @link https://www.svgrepo.com/
-export const PATHS: object = {
+export const PATHS: Record<string, React.FC> = {
+  Aerospace,
+  Alpinejs,
   Ansible,
   Arch,
   AWS,
   Bash,
   Bootstrap,
   CentOS,
+  Circleci,
   Claude,
   Cloudflare,
   Codex,
@@ -59,7 +74,8 @@ export const PATHS: object = {
   Digitalocean,
   Docker,
   Fedora,
-  Git,
+  Ghostty,
+  Githubactions,
   Golang,
   HTML,
   Hyprland,
@@ -69,22 +85,28 @@ export const PATHS: object = {
   Laravel,
   Linode,
   Lua,
+  Macos,
   Manticore,
+  Mariadb,
+  Meilisearch,
   Mongodb,
   Mysql,
   Neovim,
   Nginx,
+  PHP,
   Phpstorm,
   Postgresql,
   Python,
-  PHP,
   Redis,
   Sqlite,
   Sublime,
-  Sway,
+  Tailwind,
   Terraform,
+  Typescript,
   Ubuntu,
   Vercel,
+  Vim,
+  Vscode,
   Vue,
   Windsurf,
   Zsh,
@@ -101,11 +123,34 @@ export const SKILLS_CSS = `
 }
 
 #icon-wrapper svg {
-  background: rgba(250, 250, 250, .2);
-  border: 1px solid rgba(0,0,0,.01);
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
   border-radius: 12px;
-  box-shadow: 2px 2px 2px rgba(0,0,0,.2), -1px -1px 1px rgba(0,0,0,.05);
+  box-shadow: var(--tile-shadow);
   margin: 12px;
   padding: 8px;
 }
+
+#icon-wrapper .light-tile svg {
+  background: #e6edf3;
+}
 `;
+
+/**
+ * Dark theme only: logo parts tagged ink (black lettering, outlines) take the
+ * text colour so they show on the dark tile. Light theme keeps brand colours.
+ */
+export const SKILLS_DARK_CSS = `
+.ink { fill: var(--text); }
+.ink-stroke { stroke: var(--text); }
+`;
+
+/**
+ * Tile footprint: 70px icon + 12px margin on each side.
+ */
+export const SKILL_TILE_SIZE = 94;
+
+/**
+ * Icons per row; 8 tiles fit the 800px README column.
+ */
+export const SKILLS_PER_ROW = 8;
