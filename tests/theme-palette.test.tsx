@@ -4,6 +4,7 @@ import { THEMES } from '../src/components/general/config';
 import { LastGame } from '../src/components/chess/LastGame';
 import { Player } from '../src/components/spotify/NowPlaying';
 import { TopPlayed } from '../src/components/spotify/TopPlayed';
+import { Skills } from '../src/components/skills/Skills';
 
 const track = { image: null, artist: 'a', name: 'n', href: '#' };
 
@@ -11,6 +12,7 @@ const rendered = [
   renderToString(LastGame({ data: { game: null } })),
   renderToString(Player({ audioFeatures: null, duration: 1, isPlaying: true, progress: 0, track })),
   renderToString(TopPlayed({ trackLists: [[track]] })),
+  renderToString(Skills({ skills: ['PHP'], theme: 'dark' })),
 ].join('');
 
 // --offset is a local animation variable of the music bars, not a colour
