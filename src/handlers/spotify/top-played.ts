@@ -66,14 +66,13 @@ export default async function (req: VercelRequest, res: VercelResponse) {
       )
     );
 
-    // Hey! I'm returning an image!
-    convertToImageResponse(res, TOP_PLAYED_CACHE_CONTROL);
-
-    // Generating the component and rendering it
+    // Render before setting image headers: if it throws, the 500 must not go
+    // out as a cacheable image.
     const text: string = renderToString(
       TopPlayed({ trackLists: convertedTrackLists, theme: getTheme(req) })
     );
 
+    convertToImageResponse(res, TOP_PLAYED_CACHE_CONTROL);
     return res.send(text);
   } catch (error) {
     console.error(error);

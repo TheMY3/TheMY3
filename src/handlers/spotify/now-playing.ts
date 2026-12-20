@@ -92,10 +92,8 @@ export default async function (req: VercelRequest, res: VercelResponse) {
     // Getting duration of the track.
     const duration: number = item ? item.duration_ms : 0;
 
-    // Hey! I'm returning an image!
-    convertToImageResponse(res);
-
-    // Generating the component and rendering it
+    // Render before setting image headers: if it throws, the 500 must not go
+    // out as a cacheable image.
     const text: string = renderToString(Player({
       audioFeatures,
       duration,
@@ -105,6 +103,7 @@ export default async function (req: VercelRequest, res: VercelResponse) {
       track,
     }));
 
+    convertToImageResponse(res);
     return res.send(text);
   } catch (error) {
     console.error(error);
