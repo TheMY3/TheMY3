@@ -145,7 +145,8 @@ const LABEL_OVERRIDES: Record<string, string> = {
 
 export const skillLabel = (key: string): string => LABEL_OVERRIDES[key] ?? key;
 
-// Tile layout: the 70px icon with a margin around it, a caption line under it.
+// Tile layout: the 70px icon with a margin on the top and sides, then a small
+// gap, the caption line and the gap to the next row.
 const ICON_SIZE = 70;
 const ICON_MARGIN = 12;
 const CAPTION_GAP = 4;

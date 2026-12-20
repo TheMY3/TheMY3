@@ -13,7 +13,7 @@ test('every skill key has an icon', () => {
   allKeys.forEach((key) => expect(Object.keys(PATHS)).toContain(key));
 });
 
-test('every icon has a caption short enough for its 94px tile', () => {
+test('every icon has a caption short enough for its tile', () => {
   const tooLong = Object.keys(PATHS).filter((key) => skillLabel(key).length > MAX_LABEL_LENGTH);
   expect(tooLong).toEqual([]);
 });
