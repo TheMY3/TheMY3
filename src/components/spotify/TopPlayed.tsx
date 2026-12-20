@@ -23,12 +23,12 @@ export interface ITopPlayedProps {
  *
  * @param {IConvertedTrackObject[][]} trackLists List of lists of tracks to display.
  * @param {Theme} theme Palette, light by default.
- * @returns {React.FC} Functional React component.
+ * @returns {React.JSX.Element} Rendered component.
  */
-export const TopPlayed: React.FC<ITopPlayedProps> = ({
+export const TopPlayed = ({
   theme,
   trackLists,
-}: ITopPlayedProps) => {
+}: ITopPlayedProps): React.JSX.Element => {
   return (
     <ConvertSVG
       width="800"

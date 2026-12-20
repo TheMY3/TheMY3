@@ -77,7 +77,7 @@ export default async function (req: VercelRequest, res: VercelResponse) {
 
     // The music bars are colored based on the songs danceability, energy and happiness
     // And they move to the beat of the song :)
-    let audioFeatures: IAudioFeaturesResponse | object = null;
+    let audioFeatures: IAudioFeaturesResponse | null = null;
 
     if (item && Object.keys(item).length) {
       audioFeatures = await getTracksAudioFeatures(item.id);

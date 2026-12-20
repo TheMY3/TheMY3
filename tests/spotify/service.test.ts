@@ -1,5 +1,5 @@
 import { getImageData } from '../../src/services/general';
-import { getNowPlaying, getTopPlayed } from '../../src/services/spotify';
+import { getNowPlaying, getTopPlayed, getTracksAudioFeatures } from '../../src/services/spotify';
 
 const TOKEN_URL = 'https://accounts.spotify.com/api/token';
 const NOW_PLAYING = 'https://api.spotify.com/v1/me/player/currently-playing';
@@ -77,4 +77,10 @@ test('nothing playing (204) gives the default empty response', async () => {
 
   expect(data.is_playing).toBe(false);
   expect(data.item).toBeNull();
+});
+
+test('audio features Spotify refuses come back as null, so the bars fall back to defaults', async () => {
+  fetchMock.mockResolvedValue(new Response(null, { status: 403 }));
+
+  expect(await getTracksAudioFeatures('track-id')).toBeNull();
 });

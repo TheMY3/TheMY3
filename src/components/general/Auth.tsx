@@ -14,9 +14,9 @@ export interface IAuthParameters {
  * Pretty way to display refresh token in development mode.
  * 
  * @param {string} refreshToken Spotify refresh token.
- * @returns {React.FC} Functional React component.
+ * @returns {React.JSX.Element} Rendered component.
  */
-export const Auth: React.FC<IAuthParameters> = ({ refreshToken }: IAuthParameters) => {
+export const Auth = ({ refreshToken }: IAuthParameters): React.JSX.Element => {
   return (
     <ConvertSVG
       width="800"

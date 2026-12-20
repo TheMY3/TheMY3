@@ -31,16 +31,16 @@ export interface IPlayerProps {
  * @param {number} progress Progress of currently playing track in milliseconds.
  * @param {Theme} theme Palette, light by default.
  * @param {IConvertedTrackObject} track Converted track object.
- * @returns {React.FC} Functional React component.
+ * @returns {React.JSX.Element} Rendered component.
  */
-export const Player: React.FC<IPlayerProps> = ({
+export const Player = ({
   audioFeatures,
   duration,
   isPlaying,
   progress,
   theme,
   track,
-}: IPlayerProps) => {
+}: IPlayerProps): React.JSX.Element => {
   return (
     <ConvertSVG
       height="125"
@@ -62,7 +62,7 @@ export const Player: React.FC<IPlayerProps> = ({
                 key={ `left-bar-${bar}` }
                 style={{
                   '--offset': bar,
-                }}/>
+                } as React.CSSProperties}/>
             ))}
           </div>
         }
@@ -123,7 +123,7 @@ export const Player: React.FC<IPlayerProps> = ({
                 key={ `right-bar-${bar}` }
                 style={{
                   '--offset': bar,
-                }}/>
+                } as React.CSSProperties}/>
             ))}
           </div>
         }

@@ -27,9 +27,9 @@ export interface ISkillsParameters {
  *
  * @param {string[]} skills List of skills to display.
  * @param {Theme} theme Palette, light by default.
- * @returns {React.FC} Functional React component.
+ * @returns {React.JSX.Element} Rendered component.
  */
-export const Skills: React.FC<ISkillsParameters> = ({ skills, theme = 'light' }: ISkillsParameters) => {
+export const Skills = ({ skills, theme = 'light' }: ISkillsParameters): React.JSX.Element => {
   const rows = Math.ceil(skills.length / SKILLS_PER_ROW);
 
   return (
