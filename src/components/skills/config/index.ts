@@ -116,6 +116,7 @@ export const SKILLS_CSS = `
 #icon-wrapper {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 #icon-wrapper > div {

@@ -19,20 +19,20 @@ export interface ISkillsParameters {
 }
 
 /**
- * Skill icons as one image, up to SKILLS_PER_ROW per line, sized to fit them
- * so the README can centre it.
+ * Skill icons as one image, up to SKILLS_PER_ROW per line, centred. Every row
+ * is the same width so a phone, which shrinks images to fit, scales all rows
+ * alike.
  *
  * @param {string[]} skills List of skills to display.
  * @param {Theme} theme Palette, light by default.
  * @returns {React.FC} Functional React component.
  */
 export const Skills: React.FC<ISkillsParameters> = ({ skills, theme = 'light' }: ISkillsParameters) => {
-  const columns = Math.min(skills.length, SKILLS_PER_ROW);
   const rows = Math.ceil(skills.length / SKILLS_PER_ROW);
 
   return (
     <ConvertSVG
-      width={`${columns * SKILL_TILE_SIZE}`}
+      width={`${SKILLS_PER_ROW * SKILL_TILE_SIZE}`}
       height={`${rows * SKILL_TILE_SIZE}`}
       theme={theme}>
       <div id="icon-wrapper">

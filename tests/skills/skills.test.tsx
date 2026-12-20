@@ -23,13 +23,13 @@ test('ink and light-tile rules apply to the dark theme only, so light keeps bran
   expect(SKILLS_CSS).toMatch(/\.theme-dark \.ink-stroke \{ stroke: var\(--text\)/);
 });
 
-test('the image is sized to its icons: up to 8 per row', () => {
+test('every row is one width with its icons centred, so phones scale all rows alike', () => {
   const size = (n: number) => {
     const html = renderToString(Skills({ skills: Array(n).fill('PHP') }));
     return (html.match(/<svg height="(\d+)" width="(\d+)"/) ?? []).slice(1).map(Number);
   };
-  expect(size(1)).toEqual([94, 94]);
-  expect(size(6)).toEqual([94, 564]);
+  expect(size(1)).toEqual([94, 752]);
   expect(size(8)).toEqual([94, 752]);
-  expect(size(13)).toEqual([188, 752]);
+  expect(size(9)).toEqual([188, 752]);
+  expect(SKILLS_CSS).toMatch(/#icon-wrapper \{[^}]*justify-content: center/);
 });

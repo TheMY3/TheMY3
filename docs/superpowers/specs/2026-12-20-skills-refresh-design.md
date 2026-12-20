@@ -38,8 +38,10 @@ and give the rows the same light/dark treatment as the chess and Spotify cards.
   ConvertSVG tags its inner HTML wrapper `theme-light` / `theme-dark`, so these
   rules are written `.theme-dark .ink` etc. (Plain `light`/`dark` collided with
   the chess board's square classes.)
-- **Image sized to its icons** (94px per tile, up to 8 per row) so the README
-  centres each row; previously every row was an 800px box with icons on the left.
+- **Every row is 752px wide** (8 tiles of 94px) with its icons centred;
+  previously every row was an 800px box with icons on the left. A first take
+  sized each image to its icons, but phones shrink only images wider than the
+  screen, so icons came out a different size in every row.
 
 ## Guards (tests)
 
