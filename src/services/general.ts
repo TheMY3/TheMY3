@@ -1,5 +1,7 @@
 // Packages
 import { VercelResponse } from '@vercel/node';
+import { ReactNode } from 'react';
+import { renderToString } from 'react-dom/server';
 
 // Local Imports
 import { Theme } from '../types/general';
@@ -21,6 +23,23 @@ export const convertToImageResponse = (
   res.setHeader(...IMAGE_RESPONSE_HEADERS);
   res.setHeader(CACHE_CONTROL_RESPONSE_HEADERS[0], cacheControl);
 }
+
+/**
+ * Renders a card and sends it as an SVG image.
+ *
+ * Renders first: if that throws, no image headers have gone out yet, so the
+ * caller's 500 is not served (and edge-cached) as an image.
+ *
+ * @param {VercelResponse} res Response to request.
+ * @param {ReactNode} card Card to render.
+ * @param {string} cacheControl Cache-Control value, defaults to the shared one.
+ */
+export const sendImage = (res: VercelResponse, card: ReactNode, cacheControl?: string) => {
+  const svg = renderToString(card);
+
+  convertToImageResponse(res, cacheControl);
+  return res.send(svg);
+};
 
 /**
  * Converts an image URL to base64 string.

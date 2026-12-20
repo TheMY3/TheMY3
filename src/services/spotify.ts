@@ -208,13 +208,9 @@ export const getLastPlayed = async (): Promise<ICurrentlyPlayingResponse> => {
 export const getTracksAudioFeatures = async (id: string): Promise<IAudioFeaturesResponse | null> => {
   const { response } = await spotifyFetch(`${SPOTIFY_GET_TRACK_AUDIO_FEATURES_URL}/${id}`);
 
-  const { status } = response;
-
-  if (status === 200) {
-    return await response.json() as IAudioFeaturesResponse;
-  } else {
-    return null;
-  }
+  return response.status === 200
+    ? response.json() as Promise<IAudioFeaturesResponse>
+    : null;
 };
 
 /**

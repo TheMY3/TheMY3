@@ -1,8 +1,10 @@
+import React from 'react';
 import { VercelResponse } from '@vercel/node';
 
 import {
   convertToImageResponse,
   getTheme,
+  sendImage,
 } from '../src/services/general';
 import { CACHE_CONTROL_RESPONSE_HEADERS } from '../src/config';
 
@@ -41,4 +43,25 @@ describe('getTheme', () => {
   test('no query at all → light', () => {
     expect(getTheme({})).toBe('light');
   });
+});
+
+test('sendImage renders, then sends the SVG with image headers', () => {
+  const setHeader = jest.fn();
+  const send = jest.fn();
+  const res = { setHeader, send } as unknown as VercelResponse;
+
+  sendImage(res, <svg />, 'max-age=1');
+
+  expect(setHeader).toHaveBeenCalledWith('Content-Type', 'image/svg+xml');
+  expect(setHeader).toHaveBeenCalledWith('Cache-Control', 'max-age=1');
+  expect(send).toHaveBeenCalledWith('<svg></svg>');
+});
+
+test('sendImage sets no headers when the card fails to render', () => {
+  const setHeader = jest.fn();
+  const res = { setHeader, send: jest.fn() } as unknown as VercelResponse;
+  const Broken = (): React.JSX.Element => { throw new Error('broken card'); };
+
+  expect(() => sendImage(res, <Broken />)).toThrow('broken card');
+  expect(setHeader).not.toHaveBeenCalled();
 });

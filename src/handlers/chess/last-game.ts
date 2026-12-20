@@ -3,13 +3,12 @@ import {
   VercelRequest,
   VercelResponse,
 } from '@vercel/node';
-import { renderToString } from 'react-dom/server';
 
 // Local Imports
 import { getChessCardData } from '../../services/chess';
 import {
-  convertToImageResponse,
   getTheme,
+  sendImage,
 } from '../../services/general';
 import {
   CHESS_CACHE_CONTROL,
@@ -33,10 +32,5 @@ export default async function (req: VercelRequest, res: VercelResponse) {
 
   const data = await getChessCardData(CHESS_COM_USERNAME);
 
-  // Render before setting image headers: if it throws, the 500 must not go
-  // out as a cacheable image.
-  const text = renderToString(LastGame({ data, theme: getTheme(req) }));
-
-  convertToImageResponse(res, CHESS_CACHE_CONTROL);
-  return res.send(text);
+  return sendImage(res, LastGame({ data, theme: getTheme(req) }), CHESS_CACHE_CONTROL);
 }
