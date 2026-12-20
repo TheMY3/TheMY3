@@ -1,5 +1,5 @@
 // Local Imports
-import { timeAgo } from './general';
+import { request, timeAgo } from './general';
 
 // Types
 import {
@@ -190,7 +190,7 @@ const REQUEST_TIMEOUT_MS = 5000;
  * @returns {Promise<T>} Parsed body.
  */
 const getJson = async <T>(url: string): Promise<T> => {
-  const response = await fetch(url, {
+  const response = await request(url, {
     headers: { 'User-Agent': 'themy3-readme-widget' },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });

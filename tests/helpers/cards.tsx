@@ -11,9 +11,10 @@ import { Theme } from '../../src/types/general';
 const track = { image: 'data:image/png;base64,AAAA', artist: 'a', name: 'n', href: '#' };
 
 /**
- * Every card the API serves, rendered with data that reaches all its parts
- * (a game on the board, every skill icon). A new card belongs here: the
- * whole-card tests read this list.
+ * Every public card, rendered with data that reaches most of its parts (a
+ * game on the board, every skill icon; default music bars). A new card
+ * belongs here, as the whole-card tests read this list, and its api/ handler
+ * in tests/render-error.test.ts.
  */
 export const renderAllCards = (theme: Theme): Record<string, string> => ({
   chess: renderToString(LastGame({

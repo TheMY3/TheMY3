@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 
-// quiet: dotenv 17+ logs every load, which would land in each Vercel request log.
+// quiet: dotenv 17+ logs every load, i.e. each function cold start in Vercel's logs.
 dotenv.config({ quiet: true });
 
 /**

@@ -1,5 +1,11 @@
 import { getImageData } from '../../src/services/general';
-import { getNowPlaying, getTopPlayed, getTracksAudioFeatures } from '../../src/services/spotify';
+import {
+  convertTrackToMinimumData,
+  getNowPlaying,
+  getTopPlayed,
+  getTracksAudioFeatures,
+} from '../../src/services/spotify';
+import { ITrackObject } from '../../src/types/spotify';
 
 const TOKEN_URL = 'https://accounts.spotify.com/api/token';
 const NOW_PLAYING = 'https://api.spotify.com/v1/me/player/currently-playing';
@@ -83,4 +89,18 @@ test('audio features Spotify refuses come back as null, so the bars fall back to
   fetchMock.mockResolvedValue(new Response(null, { status: 403 }));
 
   expect(await getTracksAudioFeatures('track-id')).toBeNull();
+});
+
+// Cards put track.image straight into <img src>: it must be a data URI, never
+// a link (GitHub's image proxy would not load it, and React 19 would add a
+// <link rel="preload"> in front of the SVG).
+test.each([
+  ['with album art', { album: { images: [{ url: 'https://i.scdn.co/image/x' }] } }],
+  ['without album art (default cover)', {}],
+])('convertTrackToMinimumData embeds the cover as a data URI, %s', async (_, track) => {
+  fetchMock.mockResolvedValue(new Response(Buffer.from('img')));
+
+  const { image } = await convertTrackToMinimumData(track as unknown as ITrackObject);
+
+  expect(image).toMatch(/^data:image\//);
 });

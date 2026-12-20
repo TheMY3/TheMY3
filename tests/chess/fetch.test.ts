@@ -41,7 +41,7 @@ test('reads the newest archive month, with a lowercased username', async () => {
   expect(data.rapid).toBe(462);
 });
 
-test('identifies itself to chess.com and gives up after a timeout', async () => {
+test('identifies itself to chess.com and passes a timeout signal', async () => {
   respond({
     [ARCHIVES]: json({ archives: [] }),
     [STATS_URL]: json(STATS),

@@ -1,16 +1,25 @@
 import { VercelRequest, VercelResponse } from '@vercel/node';
 
+// The card element builds fine and fails while rendering, deep inside, the
+// way a broken icon or Text would.
+const mockBrokenCard = () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { createElement } = require('react');
+  const Broken = () => { throw new Error('broken card'); };
+  return createElement('svg', null, createElement(Broken));
+};
+
 jest.mock('../src/components/chess/LastGame', () => ({
-  LastGame: () => { throw new Error('broken card'); },
+  LastGame: () => mockBrokenCard(),
 }));
 jest.mock('../src/components/spotify/NowPlaying', () => ({
-  Player: () => { throw new Error('broken card'); },
+  Player: () => mockBrokenCard(),
 }));
 jest.mock('../src/components/spotify/TopPlayed', () => ({
-  TopPlayed: () => { throw new Error('broken card'); },
+  TopPlayed: () => mockBrokenCard(),
 }));
 jest.mock('../src/components/skills/Skills', () => ({
-  Skills: () => { throw new Error('broken card'); },
+  Skills: () => mockBrokenCard(),
 }));
 jest.mock('../src/services/chess', () => ({
   getChessCardData: jest.fn(async () => ({ game: null })),

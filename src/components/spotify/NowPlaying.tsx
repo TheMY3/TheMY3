@@ -14,7 +14,7 @@ import {
 import { Theme } from '../../types/general';
 
 export interface IPlayerProps {
-  audioFeatures: IAudioFeaturesResponse;
+  audioFeatures: IAudioFeaturesResponse | null;
   duration: number;
   isPlaying: boolean;
   progress: number;
@@ -25,7 +25,7 @@ export interface IPlayerProps {
 /**
  * Displays currently playing track.
  *
- * @param {IAudioFeaturesResponse} audioFeatures Audio features of currently playing track.
+ * @param {IAudioFeaturesResponse | null} audioFeatures Audio features of the track, or null (default bars).
  * @param {number} duration Duration of currently playing track in milliseconds.
  * @param {boolean} isPlaying Whether or not the player is currently playing.
  * @param {number} progress Progress of currently playing track in milliseconds.

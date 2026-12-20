@@ -16,7 +16,8 @@ updates:
         patterns: ["*"]
         update-types: ["major"]
     ignore:
-      # Types follow the Node runtime ("engines" in package.json), not the latest Node.
+      # Types follow the Node runtime ("engines" in package.json), not the latest
+      # Node: bump them by hand together with engines and the Vercel Node version.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions

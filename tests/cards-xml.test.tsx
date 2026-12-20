@@ -13,3 +13,12 @@ test.each(Object.keys(cards))('%s: CSS has no & or < that would break the SVG as
     expect(css).not.toMatch(/[&<]/);
   }
 });
+
+// GitHub shows the card as an <img>, so the response must be one SVG
+// document. React 19 hoists a <link rel="preload"> before the root for an
+// <img> with an http(s) src: card images must stay data URIs.
+test.each(['light', 'dark'] as const)('every %s card is a single <svg> document', (theme) => {
+  for (const [name, svg] of Object.entries(renderAllCards(theme))) {
+    expect([name, /^<svg[\s\S]*<\/svg>$/.test(svg), svg.includes('<link')]).toEqual([name, true, false]);
+  }
+});

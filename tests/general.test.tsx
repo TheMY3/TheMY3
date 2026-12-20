@@ -4,6 +4,7 @@ import { VercelResponse } from '@vercel/node';
 import {
   convertToImageResponse,
   getTheme,
+  request,
   sendImage,
 } from '../src/services/general';
 import { CACHE_CONTROL_RESPONSE_HEADERS } from '../src/config';
@@ -64,4 +65,24 @@ test('sendImage sets no headers when the card fails to render', () => {
 
   expect(() => sendImage(res, <Broken />)).toThrow('broken card');
   expect(setHeader).not.toHaveBeenCalled();
+});
+
+test('request names the URL when the network fails, keeping the cause', async () => {
+  const cause = new TypeError('fetch failed');
+  const fetchMock = jest.spyOn(global, 'fetch').mockRejectedValue(cause);
+
+  const error = await request('https://api.example.com/x').then(() => null, (e: Error) => e);
+
+  expect(error.message).toBe('https://api.example.com/x: fetch failed');
+  expect(error.cause).toBe(cause);
+  fetchMock.mockRestore();
+});
+
+test('request passes the init through and returns the response as is', async () => {
+  const response = new Response('ok', { status: 500 });
+  const fetchMock = jest.spyOn(global, 'fetch').mockResolvedValue(response);
+
+  expect(await request('https://api.example.com/x', { method: 'POST' })).toBe(response);
+  expect(fetchMock).toHaveBeenCalledWith('https://api.example.com/x', { method: 'POST' });
+  fetchMock.mockRestore();
 });

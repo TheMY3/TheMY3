@@ -22,8 +22,14 @@ test('trades the code for a refresh token and shows it', async () => {
   const [url, init] = fetchMock.mock.calls[0];
   expect(String(url)).toBe('https://accounts.spotify.com/api/token');
   expect(init.method).toBe('POST');
-  expect(String(init.body)).toContain('code=the-code');
-  expect(String(init.body)).toContain('grant_type=authorization_code');
+  expect(init.headers).toEqual({ Authorization: expect.stringMatching(/^Basic /) });
+  // URLSearchParams, not a string: only then does fetch send it as a form.
+  expect(init.body).toBeInstanceOf(URLSearchParams);
+  expect(Object.fromEntries(init.body as URLSearchParams)).toEqual({
+    code: 'the-code',
+    redirect_uri: 'http://localhost:3000/api/auth',
+    grant_type: 'authorization_code',
+  });
   expect(send.mock.calls[0][0]).toContain('the-refresh-token');
 });
 

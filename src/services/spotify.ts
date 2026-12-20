@@ -13,7 +13,7 @@ import {
   SPOTIFY_REFRESH_TOKEN,
   SPOTIFY_SAVED_TRACKS_URL,
 } from '../config';
-import { getImageData } from './general';
+import { getImageData, request } from './general';
 
 // Types
 import {
@@ -66,7 +66,7 @@ const getAuthorizationToken = async (forceRefresh = false): Promise<string> => {
     refresh_token: SPOTIFY_REFRESH_TOKEN,
   });
 
-  const response = await fetch(`${SPOTIFY_AUTHORIZATION_URL}`, {
+  const response = await request(`${SPOTIFY_AUTHORIZATION_URL}`, {
     method: 'POST',
     headers: {
       'Authorization': SPOTIFY_AUTHORIZATION,
@@ -104,7 +104,7 @@ const getAuthorizationToken = async (forceRefresh = false): Promise<string> => {
 const spotifyFetch = async (url: string): Promise<ISpotifyFetchResult> => {
   let Authorization: string = await getAuthorizationToken();
 
-  let response: Response = await fetch(url, {
+  let response: Response = await request(url, {
     headers: {
       Authorization,
     },
@@ -114,7 +114,7 @@ const spotifyFetch = async (url: string): Promise<ISpotifyFetchResult> => {
   if (response.status === 401) {
     Authorization = await getAuthorizationToken(true);
 
-    response = await fetch(url, {
+    response = await request(url, {
       headers: {
         Authorization,
       },

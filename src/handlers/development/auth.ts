@@ -17,7 +17,8 @@ import { Auth } from '../../components/general/Auth';
 import { sendImage } from '../../services/general';
 
 /**
- * Retrieves access token, for author during development only.
+ * Trades a Spotify login code for a refresh token and shows it, for the
+ * author during development only.
  *
  * @param {VercelRequest} req Request for login URL.
  * @param {VercelResponse} res Response to request.
