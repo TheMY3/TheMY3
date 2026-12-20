@@ -31,7 +31,7 @@ hello! here's a little about me:
 </p>
 
 <p align="center">
-  <i>still learning — rating is a work in progress. wanna play?</i>
+  <i>still learning — rating is a work in progress.</i>
 </p>
 
 # and also i like coding 👨‍💻

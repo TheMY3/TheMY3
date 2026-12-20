@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { SKILL_SETS } from '../../src/config';
-import { PATHS } from '../../src/components/skills/config';
+import { MAX_LABEL_LENGTH, PATHS, skillLabel } from '../../src/components/skills/config';
 import { THEMES } from '../../src/components/general/config';
 
 const allKeys = ([] as string[]).concat(...Object.values(SKILL_SETS));
@@ -11,6 +11,11 @@ const failing = (check: (html: string) => boolean) => icons.filter(([, html]) =>
 
 test('every skill key has an icon', () => {
   allKeys.forEach((key) => expect(Object.keys(PATHS)).toContain(key));
+});
+
+test('every icon has a caption short enough for its tile', () => {
+  const tooLong = Object.keys(PATHS).filter((key) => skillLabel(key).length > MAX_LABEL_LENGTH);
+  expect(tooLong).toEqual([]);
 });
 
 test('a skill sits in one set only', () => {

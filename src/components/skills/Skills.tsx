@@ -4,9 +4,11 @@ import React from 'react';
 // Local Imports
 import {
   PATHS,
-  SKILL_TILE_SIZE,
+  SKILL_TILE_HEIGHT,
+  SKILL_TILE_WIDTH,
   SKILLS_CSS,
   SKILLS_PER_ROW,
+  skillLabel,
 } from './config';
 import ConvertSVG from '../general/ConvertSVG';
 
@@ -19,7 +21,7 @@ export interface ISkillsParameters {
 }
 
 /**
- * Skill icons as one image, up to SKILLS_PER_ROW per line, centred. Every row
+ * Captioned skill icons as one image, up to SKILLS_PER_ROW per line, centred. Every row
  * is the same width so a phone, which shrinks images to fit, scales all rows
  * alike.
  *
@@ -32,13 +34,14 @@ export const Skills: React.FC<ISkillsParameters> = ({ skills, theme = 'light' }:
 
   return (
     <ConvertSVG
-      width={`${SKILLS_PER_ROW * SKILL_TILE_SIZE}`}
-      height={`${rows * SKILL_TILE_SIZE}`}
+      width={`${SKILLS_PER_ROW * SKILL_TILE_WIDTH}`}
+      height={`${rows * SKILL_TILE_HEIGHT}`}
       theme={theme}>
       <div id="icon-wrapper">
         {skills.map((skillName) => (
             <div key={skillName}>
               {React.createElement(PATHS[skillName])}
+              <span className="label">{skillLabel(skillName)}</span>
             </div>
         ))}
       </div>

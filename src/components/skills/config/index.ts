@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { TEXT_FONT_FAMILIES } from '../../general/config';
+
 import Aerospace from './aerospace';
 import Alpinejs from './alpinejs';
 import Ansible from './ansible';
@@ -112,6 +114,58 @@ export const PATHS: Record<string, React.FC> = {
   Zsh,
 };
 
+/**
+ * Caption under each icon: a logo alone is not always recognisable. Most
+ * keys are the name already; these are the ones that are not.
+ */
+const LABEL_OVERRIDES: Record<string, string> = {
+  Aerospace: 'AeroSpace',
+  Alpinejs: 'Alpine.js',
+  Arch: 'Arch Linux',
+  Circleci: 'CircleCI',
+  Claude: 'Claude Code',
+  Digitalocean: 'DigitalOcean',
+  Githubactions: 'GitHub Actions',
+  Golang: 'Go',
+  Javascript: 'JavaScript',
+  Jquery: 'jQuery',
+  Macos: 'macOS',
+  Mariadb: 'MariaDB',
+  Mongodb: 'MongoDB',
+  Mysql: 'MySQL',
+  Phpstorm: 'PhpStorm',
+  Postgresql: 'PostgreSQL',
+  Sqlite: 'SQLite',
+  Sublime: 'Sublime Text',
+  Tailwind: 'Tailwind CSS',
+  Typescript: 'TypeScript',
+  Vscode: 'VS Code',
+  Vue: 'Vue.js',
+};
+
+export const skillLabel = (key: string): string => LABEL_OVERRIDES[key] ?? key;
+
+// Tile layout: the 70px icon with a margin on the top and sides, then a small
+// gap, the caption line and the gap to the next row.
+const ICON_SIZE = 70;
+const ICON_MARGIN = 12;
+const CAPTION_GAP = 4;
+const CAPTION_LINE = 14;
+const ROW_GAP = 8;
+
+export const SKILL_TILE_WIDTH = ICON_MARGIN + ICON_SIZE + ICON_MARGIN;
+export const SKILL_TILE_HEIGHT = ICON_MARGIN + ICON_SIZE + CAPTION_GAP + CAPTION_LINE + ROW_GAP;
+
+/**
+ * Longest caption that fits the tile at 11px (checked by eye: "GitHub Actions").
+ */
+export const MAX_LABEL_LENGTH = 14;
+
+/**
+ * Icons per row; 8 tiles fit the 800px README column.
+ */
+export const SKILLS_PER_ROW = 8;
+
 export const SKILLS_CSS = `
 #icon-wrapper {
   display: flex;
@@ -120,7 +174,11 @@ export const SKILLS_CSS = `
 }
 
 #icon-wrapper > div {
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: ${SKILL_TILE_WIDTH}px;
+  height: ${SKILL_TILE_HEIGHT}px;
 }
 
 #icon-wrapper svg {
@@ -128,8 +186,18 @@ export const SKILLS_CSS = `
   border: 1px solid var(--tile-border);
   border-radius: 12px;
   box-shadow: var(--tile-shadow);
-  margin: 12px;
+  margin: ${ICON_MARGIN}px ${ICON_MARGIN}px ${CAPTION_GAP}px;
   padding: 8px;
+  flex-shrink: 0;
+}
+
+#icon-wrapper .label {
+  color: var(--text-muted);
+  font: 11px/${CAPTION_LINE}px ${TEXT_FONT_FAMILIES['default']};
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /*
@@ -142,13 +210,3 @@ export const SKILLS_CSS = `
 .theme-dark .ink-stroke { stroke: var(--text); }
 .theme-dark #icon-wrapper svg.light-tile { background: var(--text); }
 `;
-
-/**
- * Tile footprint: 70px icon + 12px margin on each side.
- */
-export const SKILL_TILE_SIZE = 94;
-
-/**
- * Icons per row; 8 tiles fit the 800px README column.
- */
-export const SKILLS_PER_ROW = 8;
