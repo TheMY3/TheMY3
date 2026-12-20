@@ -111,111 +111,30 @@ export const ERROR_MESSAGE_405 = 'Endpoint blocked: Not in development environme
 export const ERROR_MESSAGE_500 = 'Something went terribly wrong...';
 
 /**
- * Programming Languages
+ * Skill icon rows, served as /api/skills?set=<name>. Every key is an icon in
+ * src/components/skills/config. "past" holds what I no longer use day to day.
  */
-export const LANGUAGE_KEYS: string[] = [
-    'PHP',
-    'Javascript',
-    'Python',
-    'Golang',
-    'Lua',
-];
+export const SKILL_SETS: Record<string, string[]> = {
+    languages: ['PHP', 'Typescript', 'Javascript', 'Lua', 'Python', 'Bash'],
+    frontend: ['Laravel', 'Vue', 'Alpinejs', 'Tailwind', 'HTML', 'CSS'],
+    data: ['Mariadb', 'Mysql', 'Redis', 'Manticore', 'Meilisearch'],
+    infrastructure: [
+        'Docker', 'Nginx', 'Ubuntu', 'CentOS', 'Cloudflare', 'AWS', 'Linode',
+        'Vercel', 'Terraform', 'Ansible', 'Kubernetes', 'Circleci', 'Githubactions',
+    ],
+    workspace: ['Macos', 'Aerospace', 'Ghostty', 'Zsh', 'Phpstorm', 'Vscode', 'Vim'],
+    ai: ['Claude'],
+    past: [
+        'Golang', 'Jquery', 'Bootstrap', 'Postgresql', 'Mongodb', 'Sqlite', 'Digitalocean',
+        'Fedora', 'Hyprland', 'Arch', 'Neovim', 'Sublime', 'Codex', 'Windsurf', 'Copilot',
+    ],
+};
 
 /**
- * Frontend Technologies
+ * Skill rows change only with a deploy, which purges Vercel's edge cache;
+ * GitHub's image proxy may still show the old row for up to a day.
  */
-export const FRONTEND_KEYS: string[] = [
-    'HTML',
-    'CSS',
-    'Jquery',
-];
-
-/**
- * Frameworks
- */
-export const FRAMEWORK_KEYS: string[] = [
-    'Laravel',
-    'Vue',
-    'Bootstrap',
-];
-
-/**
- * Databases
- */
-export const DATABASE_KEYS: string[] = [
-    'Mysql',
-    'Manticore',
-    'Redis',
-    'Postgresql',
-    'Mongodb',
-    'Sqlite',
-];
-
-/**
- * Cloud Providers
- */
-export const CLOUD_KEYS: string[] = [
-    'Cloudflare',
-    'Digitalocean',
-    'AWS',
-    'Linode',
-    'Vercel',
-];
-
-/**
- * DevOps & Infrastructure
- */
-export const DEVOPS_KEYS: string[] = [
-    'Ubuntu',
-    'CentOS',
-    'Bash',
-    'Nginx',
-    'Docker',
-    'Ansible',
-    'Kubernetes',
-    'Terraform',
-];
-
-/**
- * Development Workspace
- */
-export const WORKSPACE_KEYS: string[] = [
-    'Fedora',
-    'Hyprland',
-    'Arch',
-    'Zsh',
-];
-
-/**
- * Code Editors & IDEs
- */
-export const EDITOR_KEYS: string[] = [
-    'Neovim',
-    'Phpstorm',
-    'Sublime',
-];
-
-/**
- * AI Assistants
- */
-export const AI_ASSISTANTS_KEYS: string[] = [
-    'Claude',
-    'Windsurf',
-    'Copilot',
-    'Codex',
-];
-
-export const SKILL_KEYS: string[] = [
-    ...LANGUAGE_KEYS,
-    ...FRONTEND_KEYS,
-    ...FRAMEWORK_KEYS,
-    ...DATABASE_KEYS,
-    ...CLOUD_KEYS,
-    ...DEVOPS_KEYS,
-    ...WORKSPACE_KEYS,
-    ...EDITOR_KEYS,
-    ...AI_ASSISTANTS_KEYS,
-];
+export const SKILLS_CACHE_CONTROL = 's-maxage=86400, stale-while-revalidate=604800';
 
 /**
  * Spotify authorization scopes.

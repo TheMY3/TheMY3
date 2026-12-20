@@ -69,6 +69,9 @@ export const THEMES: Record<Theme, Record<string, string>> = {
     '--progress': '#24292e',
     '--progress-track': '#e1e4e8',
     '--cover-empty': '#FFF',
+    '--tile-bg': 'rgba(250, 250, 250, .2)',
+    '--tile-border': 'rgba(0,0,0,.01)',
+    '--tile-shadow': '2px 2px 2px rgba(0,0,0,.2), -1px -1px 1px rgba(0,0,0,.05)',
   },
   dark: {
     '--text': '#e6edf3',
@@ -85,6 +88,9 @@ export const THEMES: Record<Theme, Record<string, string>> = {
     '--progress': '#e6edf3',
     '--progress-track': '#30363d',
     '--cover-empty': '#21262d',
+    '--tile-bg': '#161b22',
+    '--tile-border': '#30363d',
+    '--tile-shadow': 'none',
   },
 };
 

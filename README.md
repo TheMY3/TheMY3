@@ -36,67 +36,67 @@ hello! here's a little about me:
 
 # and also i like coding 👨‍💻
 
-These are some major technologies that I use or have worked on in the past:
+What I work with these days:
 
-**Programming Languages**
-
-<p align="center">
-  <img src="https://themy3.vercel.app/api/languages">
-</p>
-
-**Frontend Technologies**
+**Languages**
 
 <p align="center">
-  <img src="https://themy3.vercel.app/api/frontend">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/skills?set=languages&theme=dark">
+    <img src="https://themy3.vercel.app/api/skills?set=languages" alt="Languages">
+  </picture>
 </p>
 
-**Frameworks**
+**Frontend & frameworks**
 
 <p align="center">
-  <img src="https://themy3.vercel.app/api/frameworks">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/skills?set=frontend&theme=dark">
+    <img src="https://themy3.vercel.app/api/skills?set=frontend" alt="Frontend & frameworks">
+  </picture>
 </p>
 
-**Databases**
+**Data**
 
 <p align="center">
-  <img src="https://themy3.vercel.app/api/databases">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/skills?set=data&theme=dark">
+    <img src="https://themy3.vercel.app/api/skills?set=data" alt="Data">
+  </picture>
 </p>
 
-**Cloud Providers**
+**Infrastructure**
 
 <p align="center">
-  <img src="https://themy3.vercel.app/api/clouds">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/skills?set=infrastructure&theme=dark">
+    <img src="https://themy3.vercel.app/api/skills?set=infrastructure" alt="Infrastructure">
+  </picture>
 </p>
 
-**DevOps & Infrastructure**
+**Workspace & editors**
 
 <p align="center">
-  <img src="https://themy3.vercel.app/api/devops">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/skills?set=workspace&theme=dark">
+    <img src="https://themy3.vercel.app/api/skills?set=workspace" alt="Workspace & editors">
+  </picture>
 </p>
 
-**Development Workspace**
+**AI**
 
 <p align="center">
-  <img src="https://themy3.vercel.app/api/workspace">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/skills?set=ai&theme=dark">
+    <img src="https://themy3.vercel.app/api/skills?set=ai" alt="AI">
+  </picture>
 </p>
 
-**Code Editors & IDEs**
+**Also worked with**
 
 <p align="center">
-  <img src="https://themy3.vercel.app/api/editors">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/skills?set=past&theme=dark">
+    <img src="https://themy3.vercel.app/api/skills?set=past" alt="Also worked with">
+  </picture>
 </p>
-
-**AI Assistants**
-
-<p align="center">
-  <img src="https://themy3.vercel.app/api/ai-assistants">
-</p>
-
-[//]: # (**Other things**)
-
-[//]: # ()
-[//]: # (<p align="center">)
-
-[//]: # (  <img src="https://themy3.vercel.app/api/skills">)
-
-[//]: # (</p>)
