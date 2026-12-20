@@ -1,6 +1,3 @@
-// Packages
-import axios from 'axios';
-
 // Local Imports
 import { timeAgo } from './general';
 
@@ -183,10 +180,26 @@ export const toCardData = (
 
 const CHESS_API = 'https://api.chess.com/pub/player';
 
-const http = axios.create({
-  timeout: 5000,
-  headers: { 'User-Agent': 'themy3-readme-widget' },
-});
+const REQUEST_TIMEOUT_MS = 5000;
+
+/**
+ * GETs JSON from chess.com. Unlike a bare fetch, an error status throws:
+ * otherwise an error body would be read as if it were the data.
+ *
+ * @param {string} url chess.com API URL.
+ * @returns {Promise<T>} Parsed body.
+ */
+const getJson = async <T>(url: string): Promise<T> => {
+  const response = await fetch(url, {
+    headers: { 'User-Agent': 'themy3-readme-widget' },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+
+  if (!response.ok) {
+    throw new Error(`chess: ${url} answered ${response.status}`);
+  }
+  return response.json() as Promise<T>;
+};
 
 /**
  * Fetches my newest games and stats from chess.com and builds the card data.
@@ -196,17 +209,17 @@ const http = axios.create({
  */
 export const getChessCardData = async (username: string): Promise<IChessCardData> => {
   const user = encodeURIComponent(username.toLowerCase());
-  const [{ data: { archives } }, { data: stats }] = await Promise.all([
-    http.get<{ archives: string[] }>(`${CHESS_API}/${user}/games/archives`),
+  const [{ archives }, stats] = await Promise.all([
+    getJson<{ archives: string[] }>(`${CHESS_API}/${user}/games/archives`),
     // Stats only feed the optional pills: losing them must not lose the card.
-    http.get<IChessStats>(`${CHESS_API}/${user}/stats`).catch((error) => {
+    getJson<IChessStats>(`${CHESS_API}/${user}/stats`).catch((error) => {
       console.error('chess: stats request failed, hiding rating pills', error);
-      return { data: {} as IChessStats };
+      return {} as IChessStats;
     }),
   ]);
 
   const games: IChessGame[] = archives.length
-    ? (await http.get<{ games: IChessGame[] }>(archives[archives.length - 1])).data.games
+    ? (await getJson<{ games: IChessGame[] }>(archives[archives.length - 1])).games
     : [];
 
   return toCardData(games, stats, username, Date.now());

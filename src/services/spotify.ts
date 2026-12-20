@@ -1,5 +1,4 @@
 // Packages
-import fetch from 'node-fetch';
 import { stringify } from 'querystring';
 
 // Local Imports
@@ -76,7 +75,7 @@ const getAuthorizationToken = async (forceRefresh = false): Promise<string> => {
     body,
   });
 
-  const data: IAuthorizationTokenResponse = await response.json();
+  const data = await response.json() as IAuthorizationTokenResponse;
 
   // Never cache a failure as if it were a token: `Bearer undefined` turns
   // every later call into a silent 401 with nothing in the logs to explain it.
@@ -160,7 +159,7 @@ export const getNowPlaying = async (): Promise<ICurrentlyPlayingResponse> => {
   const { status } = response;
 
   if (status === 200) {
-    const data: ICurrentlyPlayingResponse = await response.json();
+    const data = await response.json() as ICurrentlyPlayingResponse;
     data.Authorization = Authorization;
 
     return data;
@@ -183,7 +182,7 @@ export const getLastPlayed = async (): Promise<ICurrentlyPlayingResponse> => {
   const { status } = response;
 
   if (status === 200) {
-    const data: ICursorBasedPagingObject<IPlayHistoryObject> = await response.json();
+    const data = await response.json() as ICursorBasedPagingObject<IPlayHistoryObject>;
 
     // Nothing in the history: nothing to show.
     if (!data.items || !data.items.length) {
@@ -192,7 +191,7 @@ export const getLastPlayed = async (): Promise<ICurrentlyPlayingResponse> => {
 
     const { response: trackResponse } = await spotifyFetch(`${SPOTIFY_GET_TRACK_URL}/${ data.items[0].track.id }`);
 
-    const track: ITrackObject = await trackResponse.json();
+    const track = await trackResponse.json() as ITrackObject;
 
     return defaultCurrentlyPlayingResponse(Authorization, track);
   }
@@ -211,7 +210,7 @@ export const getTracksAudioFeatures = async (id: string): Promise<IAudioFeatures
   const { status } = response;
 
   if (status === 200) {
-    return await response.json();
+    return await response.json() as IAudioFeaturesResponse;
   } else {
     return {};
   }
@@ -229,7 +228,7 @@ export const getTopPlayed = async (timeRange: string): Promise<ITrackObject[]> =
   const { status } = response;
 
   if (status === 200) {
-    const data: IPagingObject<ITrackObject> = await response.json();
+    const data = await response.json() as IPagingObject<ITrackObject>;
     return data.items;
   } else {
     return [];
@@ -247,7 +246,7 @@ export const getSavedTracks = async (): Promise<ITrackObject[]> => {
   const { status } = response;
 
   if (status === 200) {
-    const data: IPagingObject<ISavedTrackObject> = await response.json();
+    const data = await response.json() as IPagingObject<ISavedTrackObject>;
     return data.items.map((item) => item.track);
   } else {
     return [];
@@ -265,7 +264,7 @@ export const getRecentlyPlayedTracks = async (): Promise<ITrackObject[]> => {
   const { status } = response;
 
   if (status === 200) {
-    const data: ICursorBasedPagingObject<IPlayHistoryObject> = await response.json();
+    const data = await response.json() as ICursorBasedPagingObject<IPlayHistoryObject>;
     return data.items.map((item) => item.track);
   } else {
     return [];

@@ -3,7 +3,6 @@ import {
   VercelRequest,
   VercelResponse,
 } from '@vercel/node';
-import axios, { AxiosResponse } from 'axios';
 import querystring, { ParsedUrlQueryInput } from 'querystring';
 import { renderToString } from 'react-dom/server';
 
@@ -46,22 +45,22 @@ export default async function (req: VercelRequest, res: VercelResponse) {
       grant_type: GRANT_TYPE,
     };
 
-    const options: Record<string, Record<string, string>> = {
+    const response = await fetch(SPOTIFY_AUTHORIZATION_URL, {
+      method: 'POST',
       headers: {
         'Content-Type': CONTENT_TYPE,
         Authorization: SPOTIFY_AUTHORIZATION,
       },
-    };
+      body: querystring.stringify(data),
+    });
 
-    const response: AxiosResponse<Record<string, string>> = await axios.post(
-      `${SPOTIFY_AUTHORIZATION_URL}`,
-      querystring.stringify(data),
-      options,
-    );
+    if (!response.ok) {
+      throw new Error(`Spotify code exchange failed (${response.status}): ${await response.text()}`);
+    }
 
     const {
       refresh_token: refreshToken,
-    } = response.data;
+    } = await response.json() as Record<string, string>;
 
     // Hey! I'm returning an image!
     convertToImageResponse(res);
