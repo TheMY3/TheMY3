@@ -131,13 +131,6 @@ export const SKILL_SETS: Record<string, string[]> = {
 };
 
 /**
- * Skill icons whose dark parts can't be lit up with the ink class (Manticore
- * is a raster, Linode's dark greens are the logo itself): in the dark theme
- * they keep a light tile.
- */
-export const LIGHT_TILE_SKILLS: string[] = ['Manticore', 'Linode'];
-
-/**
  * Skill rows never change between deploys, and a deploy clears Vercel's cache.
  */
 export const SKILLS_CACHE_CONTROL = 's-maxage=86400, stale-while-revalidate=604800';

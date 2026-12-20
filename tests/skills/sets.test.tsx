@@ -1,11 +1,13 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { LIGHT_TILE_SKILLS, SKILL_SETS } from '../../src/config';
+import { SKILL_SETS } from '../../src/config';
 import { PATHS } from '../../src/components/skills/config';
 import { THEMES } from '../../src/components/general/config';
 
 const allKeys = ([] as string[]).concat(...Object.values(SKILL_SETS));
+const icons = Object.entries(PATHS).map(([key, Icon]) => [key, renderToStaticMarkup(<Icon />)]);
+const failing = (check: (html: string) => boolean) => icons.filter(([, html]) => check(html)).map(([key]) => key);
 
 test('every skill key has an icon', () => {
   allKeys.forEach((key) => expect(Object.keys(PATHS)).toContain(key));
@@ -17,10 +19,6 @@ test('a skill sits in one set only', () => {
 
 test('every icon is shown in some set', () => {
   Object.keys(PATHS).forEach((key) => expect(allKeys).toContain(key));
-});
-
-test('light-tile skills exist', () => {
-  LIGHT_TILE_SKILLS.forEach((key) => expect(Object.keys(PATHS)).toContain(key));
 });
 
 // WCAG relative luminance contrast of a hex colour against the dark tile
@@ -39,32 +37,19 @@ const contrast = (hex: string, against: string): number => {
 
 test('an icon with only dark colours marks them as ink, so the dark theme can light them up', () => {
   const tile = THEMES.dark['--tile-bg'];
-  const unmarked = Object.entries(PATHS).filter(([key, Icon]) => {
-    const html = renderToStaticMarkup(<Icon />);
-    if (html.includes('class="ink') || LIGHT_TILE_SKILLS.includes(key)) return false;
+  const unmarked = failing((html) => {
+    if (html.includes('class="ink') || html.includes('class="light-tile"')) return false;
     const colours = (html.match(/(?:fill|stroke|stop-color)="#[0-9a-fA-F]{3,6}"/g) ?? [])
       .map((attr) => attr.split('"')[1]);
     return colours.length > 0 && colours.every((c) => contrast(c, tile) < 1.6);
-  }).map(([key]) => key);
+  });
   expect(unmarked).toEqual([]);
 });
 
 test('icons say what they fill: ConvertSVG sets fill="none", which an unfilled path inherits', () => {
-  const blank = Object.entries(PATHS)
-    .filter(([, Icon]) => {
-      const html = renderToStaticMarkup(<Icon />);
-      return !/(fill|stroke)="(#|url)/.test(html) && !html.includes('<image');
-    })
-    .map(([key]) => key);
-  expect(blank).toEqual([]);
+  expect(failing((html) => !/(fill|stroke)="(#|url)/.test(html) && !html.includes('<image'))).toEqual([]);
 });
 
 test('icons that use xlink declare its namespace, or the whole image fails to load', () => {
-  const broken = Object.entries(PATHS)
-    .filter(([, Icon]) => {
-      const html = renderToStaticMarkup(<Icon />);
-      return html.includes('xlink:') && !html.includes('xmlns:xlink');
-    })
-    .map(([key]) => key);
-  expect(broken).toEqual([]);
+  expect(failing((html) => html.includes('xlink:') && !html.includes('xmlns:xlink'))).toEqual([]);
 });

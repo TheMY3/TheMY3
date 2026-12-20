@@ -131,18 +131,15 @@ export const SKILLS_CSS = `
   padding: 8px;
 }
 
-#icon-wrapper .light-tile svg {
-  background: #e6edf3;
-}
-`;
-
-/**
- * Dark theme only: logo parts tagged ink (black lettering, outlines) take the
- * text colour so they show on the dark tile. Light theme keeps brand colours.
+/*
+ * Dark theme only. Logo parts tagged ink (black lettering, outlines) take the
+ * text colour so they show on the dark tile; icons whose dark parts can't be
+ * lit up that way (a raster, a dark-green logo) keep a light tile instead.
+ * The light theme keeps brand colours and the original tiles.
  */
-export const SKILLS_DARK_CSS = `
-.ink { fill: var(--text); }
-.ink-stroke { stroke: var(--text); }
+.dark .ink { fill: var(--text); }
+.dark .ink-stroke { stroke: var(--text); }
+.dark #icon-wrapper svg.light-tile { background: var(--text); }
 `;
 
 /**

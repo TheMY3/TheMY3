@@ -23,7 +23,8 @@ interface IConvertSVGParameters {
  *
  * @param {string} width Width of the component.
  * @param {string} height Height of the component.
- * @param {Theme} theme Palette to declare, light by default.
+ * @param {Theme} theme Palette to declare, light by default; also the root's
+ *   class, for the few rules one theme needs (`.dark .x { ... }`).
  * @returns {React.FC} Functional React component.
  */
 const ConvertSVG: React.StatelessComponent<{
@@ -45,7 +46,7 @@ const ConvertSVG: React.StatelessComponent<{
     <foreignObject
       width={width}
       height={height}>
-      <div {...{ xmlns: "http://www.w3.org/1999/xhtml" }}>
+      <div {...{ xmlns: "http://www.w3.org/1999/xhtml" }} className={theme}>
         <style>
           { CONVERT_SVG_CSS + themeVariables(theme) }
         </style>

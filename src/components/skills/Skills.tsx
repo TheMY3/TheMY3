@@ -6,11 +6,9 @@ import {
   PATHS,
   SKILL_TILE_SIZE,
   SKILLS_CSS,
-  SKILLS_DARK_CSS,
   SKILLS_PER_ROW,
 } from './config';
 import ConvertSVG from '../general/ConvertSVG';
-import { LIGHT_TILE_SKILLS } from '../../config';
 
 // Types
 import { Theme } from '../../types/general';
@@ -38,16 +36,14 @@ export const Skills: React.FC<ISkillsParameters> = ({ skills, theme = 'light' }:
       theme={theme}>
       <div id="icon-wrapper">
         {skills.map((skillName) => (
-            <div
-              key={skillName}
-              className={LIGHT_TILE_SKILLS.includes(skillName) ? 'light-tile' : undefined}>
+            <div key={skillName}>
               {React.createElement(PATHS[skillName])}
             </div>
         ))}
       </div>
 
       <style>
-        { theme === 'dark' ? SKILLS_CSS + SKILLS_DARK_CSS : SKILLS_CSS }
+        { SKILLS_CSS }
       </style>
     </ConvertSVG>
   );

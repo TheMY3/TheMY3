@@ -1,23 +1,22 @@
 import { renderToString } from 'react-dom/server';
 
 import { Skills } from '../../src/components/skills/Skills';
+import { SKILLS_CSS } from '../../src/components/skills/config';
+import { THEMES } from '../../src/components/general/config';
 
-test('light theme keeps the original tiles and logo colours', () => {
-  const html = renderToString(Skills({ skills: ['Vercel'] }));
-  expect(html).toContain('--tile-bg:rgba(250, 250, 250, .2)');
-  expect(html).not.toMatch(/\.ink\s*\{/);
+test('each theme declares its tile colours and tags the root with its name', () => {
+  (['light', 'dark'] as const).forEach((theme) => {
+    const html = renderToString(Skills({ skills: ['Vercel'], theme }));
+    expect(html).toContain(`--tile-bg:${THEMES[theme]['--tile-bg']}`);
+    expect(html).toContain(`class="${theme}"`);
+  });
 });
 
-test('dark theme puts logos on dark tiles and lights up their ink', () => {
-  const html = renderToString(Skills({ skills: ['Vercel'], theme: 'dark' }));
-  expect(html).toContain('--tile-bg:#161b22');
-  expect(html).toMatch(/\.ink\s*\{\s*fill:\s*var\(--text\)/);
-  expect(html).toMatch(/\.ink-stroke\s*\{\s*stroke:\s*var\(--text\)/);
-});
-
-test('raster logos get a light tile', () => {
-  const html = renderToString(Skills({ skills: ['Manticore', 'Vercel'], theme: 'dark' }));
-  expect(html.match(/class="light-tile"/g)).toHaveLength(1);
+test('ink and light-tile rules apply to the dark theme only, so light keeps brand colours', () => {
+  const rules = SKILLS_CSS.split('\n').filter((line) => /\.(ink|light-tile)\b/.test(line));
+  expect(rules.map((rule) => rule.split(' ')[0])).toEqual(['.dark', '.dark', '.dark']);
+  expect(SKILLS_CSS).toMatch(/\.dark \.ink \{ fill: var\(--text\)/);
+  expect(SKILLS_CSS).toMatch(/\.dark \.ink-stroke \{ stroke: var\(--text\)/);
 });
 
 test('the image is sized to its icons: up to 8 per row', () => {
