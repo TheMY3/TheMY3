@@ -20,6 +20,15 @@ test('?theme=dark renders the dark now-playing card', async () => {
   expect(send.mock.calls[0][0]).toContain('#161b22');
 });
 
+test('now-playing keeps the 1-second edge cache, so the card follows the music', async () => {
+  const setHeader = jest.fn();
+  const res = { setHeader, send: jest.fn() } as unknown as VercelResponse;
+
+  await handler({ url: '/api/now-playing', query: {} } as unknown as VercelRequest, res);
+
+  expect(setHeader).toHaveBeenCalledWith('Cache-Control', 's-maxage=1, stale-while-revalidate');
+});
+
 test('?open&theme=dark still redirects to the track', async () => {
   getNowPlaying.mockResolvedValueOnce({
     item: { external_urls: { spotify: 'https://open.spotify.com/track/x' } },

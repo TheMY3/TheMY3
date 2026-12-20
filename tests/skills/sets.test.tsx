@@ -31,10 +31,10 @@ test('every icon is shown in some set', () => {
 const defaultBlackShapes = (html: string): number => {
   const stack: { paints: boolean, hidden: boolean }[] = [];
   let count = 0;
-  (html.match(/<\/?[a-zA-Z]+[^>]*>/g) ?? []).forEach((tag) => {
+  for (const [tag] of html.matchAll(/<\/?[a-zA-Z]+[^>]*>/g)) {
     if (tag.startsWith('</')) {
       stack.pop();
-      return;
+      continue;
     }
     const name = (tag.match(/^<([a-zA-Z]+)/) ?? [])[1];
     const parent = stack[stack.length - 1] ?? { paints: false, hidden: false };
@@ -45,7 +45,7 @@ const defaultBlackShapes = (html: string): number => {
     };
     if (/^(path|rect|circle|ellipse|polygon|polyline)$/.test(name) && !node.hidden && !node.paints) count += 1;
     if (!tag.endsWith('/>')) stack.push(node);
-  });
+  }
   return count;
 };
 

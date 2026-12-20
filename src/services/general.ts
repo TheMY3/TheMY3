@@ -1,6 +1,7 @@
 // Packages
 import { VercelResponse } from '@vercel/node';
-import fetch from 'node-fetch';
+import { ReactNode } from 'react';
+import { renderToString } from 'react-dom/server';
 
 // Local Imports
 import { Theme } from '../types/general';
@@ -24,14 +25,47 @@ export const convertToImageResponse = (
 }
 
 /**
+ * Renders a card and sends it as an SVG image.
+ *
+ * Renders first: if that throws, no image headers are set yet, so the api/
+ * wrapper's 500 is not sent (and edge-cached) as an image.
+ *
+ * @param {VercelResponse} res Response to request.
+ * @param {ReactNode} card Card to render.
+ * @param {string} cacheControl Cache-Control value, defaults to the shared one.
+ */
+export const sendImage = (res: VercelResponse, card: ReactNode, cacheControl?: string) => {
+  const svg = renderToString(card);
+
+  convertToImageResponse(res, cacheControl);
+  return res.send(svg);
+};
+
+/**
+ * fetch, but a network failure or timeout names the URL: native fetch only
+ * says "fetch failed" / "The operation was aborted due to timeout".
+ *
+ * @param {string | URL} url URL to request.
+ * @param {RequestInit} init fetch options.
+ * @returns {Promise<Response>} The response, whatever its status.
+ */
+export const request = async (url: string | URL, init?: RequestInit): Promise<Response> => {
+  try {
+    return await fetch(url, init);
+  } catch (error) {
+    throw new Error(`${url}: ${(error as Error).message}`, { cause: error });
+  }
+};
+
+/**
  * Converts an image URL to base64 string.
  *
  * @param {string} imageUrl URL to image to convert.
- * @returns {string} Base64 string of image.
+ * @returns {Promise<string | undefined>} Base64 data URI, undefined for no URL.
  */
 export const getImageData = async (imageUrl: string) => {
   if (imageUrl) {
-    const buff: ArrayBuffer = await (await fetch(imageUrl)).arrayBuffer();
+    const buff: ArrayBuffer = await (await request(imageUrl)).arrayBuffer();
     return `data:image/jpeg;base64,${Buffer.from(buff).toString('base64')}`;
   }
 };

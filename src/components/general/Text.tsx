@@ -9,8 +9,7 @@ import {
   TEXT_WEIGHTS,
 } from './config';
 
-interface ITextParameters {
-  children?: React.ReactNode | string;
+interface ITextParameters extends Omit<React.HTMLAttributes<HTMLParagraphElement>, 'color'> {
   color?: string;
   fontFamily?: string;
   size?: string;
@@ -24,16 +23,16 @@ interface ITextParameters {
  * @param {string} fontFamily Key for text font family option.
  * @param {string} size Key for text size option.
  * @param {string} weight Key for text weight option.
- * @returns {React.FC} Functional React component.
+ * @returns {React.JSX.Element} Rendered component.
  */
-const Text: React.FC<ITextParameters> = ({
-  children = '',
+const Text = ({
+  children,
   color = 'default',
   fontFamily = 'default',
   size = 'default',
   weight = 'default',
   ...props
-}: ITextParameters) => {
+}: ITextParameters): React.JSX.Element => {
   return (
     <p
       style={{

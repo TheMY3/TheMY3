@@ -3,9 +3,6 @@ import {
   VercelRequest,
   VercelResponse,
 } from '@vercel/node';
-import axios, { AxiosResponse } from 'axios';
-import querystring, { ParsedUrlQueryInput } from 'querystring';
-import { renderToString } from 'react-dom/server';
 
 // Local Imports
 import {
@@ -17,10 +14,11 @@ import {
   STATE,
 } from '../../config';
 import { Auth } from '../../components/general/Auth';
-import { convertToImageResponse } from '../../services/general';
+import { sendImage } from '../../services/general';
 
 /**
- * Retrieves access token, for author during development only.
+ * Trades a Spotify login code for a refresh token and shows it, for the
+ * author during development only.
  *
  * @param {VercelRequest} req Request for login URL.
  * @param {VercelResponse} res Response to request.
@@ -31,47 +29,32 @@ export default async function (req: VercelRequest, res: VercelResponse) {
     return res.status(405).send(ERROR_MESSAGE_405);
   }
 
-  const GRANT_TYPE = 'authorization_code';
-  const CONTENT_TYPE = 'application/x-www-form-urlencoded';
-
   const {
     code,
     state,
   } = req.query;
 
   if (code && state && state === STATE) {
-    const data: ParsedUrlQueryInput = {
-      code,
-      redirect_uri: CALLBACK_URL,
-      grant_type: GRANT_TYPE,
-    };
+    // A URLSearchParams body is sent form-encoded, Content-Type included.
+    const response = await fetch(SPOTIFY_AUTHORIZATION_URL, {
+      method: 'POST',
+      headers: { Authorization: SPOTIFY_AUTHORIZATION },
+      body: new URLSearchParams({
+        code: String(code),
+        redirect_uri: CALLBACK_URL,
+        grant_type: 'authorization_code',
+      }),
+    });
 
-    const options: Record<string, Record<string, string>> = {
-      headers: {
-        'Content-Type': CONTENT_TYPE,
-        Authorization: SPOTIFY_AUTHORIZATION,
-      },
-    };
-
-    const response: AxiosResponse<Record<string, string>> = await axios.post(
-      `${SPOTIFY_AUTHORIZATION_URL}`,
-      querystring.stringify(data),
-      options,
-    );
+    if (!response.ok) {
+      throw new Error(`Spotify code exchange failed (${response.status}): ${await response.text()}`);
+    }
 
     const {
       refresh_token: refreshToken,
-    } = response.data;
+    } = await response.json() as Record<string, string>;
 
-    // Hey! I'm returning an image!
-    convertToImageResponse(res);
-
-    // Generating the component and rendering it
-    const text: string = renderToString(Auth({
-      refreshToken,
-    }));
-
-    return res.send(text);
+    return sendImage(res, Auth({ refreshToken }));
   }
 
   throw new Error('Invalid request: State did not match or code not provided.');

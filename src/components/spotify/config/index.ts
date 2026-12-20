@@ -4,13 +4,13 @@ import { IAudioFeaturesResponse } from '../../../types/spotify';
 /**
  * Style for NowPlaying component.
  *
- * @param {IAudioFeaturesResponse} audioFeatures 
+ * @param {IAudioFeaturesResponse | null} audioFeatures Drive the bars' tempo and colour; null gives the defaults.
  * @param {number} duration Duration of track in milliseconds.
  * @param {number} progress Current playback progress in milliseconds.
  * @returns {string} CSS for Component.
  */
 export const NOW_PLAYING_CSS = (
-  audioFeatures: IAudioFeaturesResponse,
+  audioFeatures: IAudioFeaturesResponse | null,
   duration: number,
   progress: number,
 ) => (`

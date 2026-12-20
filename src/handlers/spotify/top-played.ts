@@ -3,7 +3,6 @@ import {
   VercelRequest,
   VercelResponse,
 } from '@vercel/node';
-import { renderToString } from 'react-dom/server';
 
 // Local Imports
 import {
@@ -13,14 +12,13 @@ import {
   getTopPlayed,
 } from '../../services/spotify';
 import {
-  ERROR_MESSAGE_500,
   TOP_PLAYED_CACHE_CONTROL,
   SPOTIFY_DATA_SOURCES,
   SPOTIFY_TIME_RANGE_KEYS,
 } from '../../config';
 import {
-  convertToImageResponse,
   getTheme,
+  sendImage,
 } from '../../services/general';
 import { TopPlayed } from '../../components/spotify/TopPlayed';
 
@@ -37,46 +35,37 @@ import { IConvertedTrackObject, ITrackObject } from '../../types/spotify';
  * @param {VercelResponse} res Response to request.
  */
 export default async function (req: VercelRequest, res: VercelResponse) {
-  try {
-    // Retrieving tracks from different data sources
-    const trackLists: ITrackObject[][] = await Promise.all(
-      SPOTIFY_DATA_SOURCES.map(async (source) => {
-        switch (source) {
-          case 'top': {
-            // Top played tracks for each time range
-            const topTracks = await Promise.all(
-              SPOTIFY_TIME_RANGE_KEYS.map(async (timeRange) => await getTopPlayed(timeRange))
-            );
-            return topTracks[0] || []; // Get first (and only) time range
-          }
-          case 'saved':
-            return await getSavedTracks();
-          case 'recent':
-            return await getRecentlyPlayedTracks();
-          default:
-            return [];
+  // Retrieving tracks from different data sources
+  const trackLists: ITrackObject[][] = await Promise.all(
+    SPOTIFY_DATA_SOURCES.map(async (source) => {
+      switch (source) {
+        case 'top': {
+          // Top played tracks for each time range
+          const topTracks = await Promise.all(
+            SPOTIFY_TIME_RANGE_KEYS.map(async (timeRange) => await getTopPlayed(timeRange))
+          );
+          return topTracks[0] || []; // Get first (and only) time range
         }
-      })
-    );
+        case 'saved':
+          return await getSavedTracks();
+        case 'recent':
+          return await getRecentlyPlayedTracks();
+        default:
+          return [];
+      }
+    })
+  );
 
-    // Convert tracks to minimum data format
-    const convertedTrackLists: IConvertedTrackObject[][] = await Promise.all(
-      trackLists.map(async (tracks) =>
-        await Promise.all(tracks.map(async (track) => await convertTrackToMinimumData(track)))
-      )
-    );
+  // Convert tracks to minimum data format
+  const convertedTrackLists: IConvertedTrackObject[][] = await Promise.all(
+    trackLists.map(async (tracks) =>
+      await Promise.all(tracks.map(async (track) => await convertTrackToMinimumData(track)))
+    )
+  );
 
-    // Hey! I'm returning an image!
-    convertToImageResponse(res, TOP_PLAYED_CACHE_CONTROL);
-
-    // Generating the component and rendering it
-    const text: string = renderToString(
-      TopPlayed({ trackLists: convertedTrackLists, theme: getTheme(req) })
-    );
-
-    return res.send(text);
-  } catch (error) {
-    console.error(error);
-    return res.status(500).send(ERROR_MESSAGE_500);
-  }
+  return sendImage(
+    res,
+    TopPlayed({ trackLists: convertedTrackLists, theme: getTheme(req) }),
+    TOP_PLAYED_CACHE_CONTROL,
+  );
 }

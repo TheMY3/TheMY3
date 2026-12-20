@@ -43,9 +43,9 @@ const ChessBoard = ({ board }: { board: Board }) => (
  *
  * @param {IChessCardData} data Card data.
  * @param {Theme} theme Palette, light by default.
- * @returns {React.FC} Functional React component.
+ * @returns {React.JSX.Element} Rendered component.
  */
-export const LastGame: React.FC<{ data: IChessCardData, theme?: Theme }> = ({ data, theme }) => {
+export const LastGame = ({ data, theme }: { data: IChessCardData, theme?: Theme }): React.JSX.Element => {
   const { game, rapid, puzzles } = data;
   const board = game ? game.board : EMPTY_BOARD;
   const pieces = Array.from(new Set(

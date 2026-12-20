@@ -1,5 +1,4 @@
 // Packages
-import fetch from 'node-fetch';
 import { stringify } from 'querystring';
 
 // Local Imports
@@ -14,7 +13,7 @@ import {
   SPOTIFY_REFRESH_TOKEN,
   SPOTIFY_SAVED_TRACKS_URL,
 } from '../config';
-import { getImageData } from './general';
+import { getImageData, request } from './general';
 
 // Types
 import {
@@ -67,7 +66,7 @@ const getAuthorizationToken = async (forceRefresh = false): Promise<string> => {
     refresh_token: SPOTIFY_REFRESH_TOKEN,
   });
 
-  const response = await fetch(`${SPOTIFY_AUTHORIZATION_URL}`, {
+  const response = await request(`${SPOTIFY_AUTHORIZATION_URL}`, {
     method: 'POST',
     headers: {
       'Authorization': SPOTIFY_AUTHORIZATION,
@@ -76,7 +75,7 @@ const getAuthorizationToken = async (forceRefresh = false): Promise<string> => {
     body,
   });
 
-  const data: IAuthorizationTokenResponse = await response.json();
+  const data = await response.json() as IAuthorizationTokenResponse;
 
   // Never cache a failure as if it were a token: `Bearer undefined` turns
   // every later call into a silent 401 with nothing in the logs to explain it.
@@ -105,7 +104,7 @@ const getAuthorizationToken = async (forceRefresh = false): Promise<string> => {
 const spotifyFetch = async (url: string): Promise<ISpotifyFetchResult> => {
   let Authorization: string = await getAuthorizationToken();
 
-  let response: Response = await fetch(url, {
+  let response: Response = await request(url, {
     headers: {
       Authorization,
     },
@@ -115,7 +114,7 @@ const spotifyFetch = async (url: string): Promise<ISpotifyFetchResult> => {
   if (response.status === 401) {
     Authorization = await getAuthorizationToken(true);
 
-    response = await fetch(url, {
+    response = await request(url, {
       headers: {
         Authorization,
       },
@@ -160,7 +159,7 @@ export const getNowPlaying = async (): Promise<ICurrentlyPlayingResponse> => {
   const { status } = response;
 
   if (status === 200) {
-    const data: ICurrentlyPlayingResponse = await response.json();
+    const data = await response.json() as ICurrentlyPlayingResponse;
     data.Authorization = Authorization;
 
     return data;
@@ -183,7 +182,7 @@ export const getLastPlayed = async (): Promise<ICurrentlyPlayingResponse> => {
   const { status } = response;
 
   if (status === 200) {
-    const data: ICursorBasedPagingObject<IPlayHistoryObject> = await response.json();
+    const data = await response.json() as ICursorBasedPagingObject<IPlayHistoryObject>;
 
     // Nothing in the history: nothing to show.
     if (!data.items || !data.items.length) {
@@ -192,7 +191,7 @@ export const getLastPlayed = async (): Promise<ICurrentlyPlayingResponse> => {
 
     const { response: trackResponse } = await spotifyFetch(`${SPOTIFY_GET_TRACK_URL}/${ data.items[0].track.id }`);
 
-    const track: ITrackObject = await trackResponse.json();
+    const track = await trackResponse.json() as ITrackObject;
 
     return defaultCurrentlyPlayingResponse(Authorization, track);
   }
@@ -203,18 +202,15 @@ export const getLastPlayed = async (): Promise<ICurrentlyPlayingResponse> => {
  * Requests a track's audio features from Spotify.
  *
  * @param {string} id Spotify track id.
- * @returns {Promise<IAudioFeaturesResponse | object>} Audio features object.
+ * @returns {Promise<IAudioFeaturesResponse | null>} Audio features, or null
+ *   when Spotify gives none (the bars then use their defaults).
  */
-export const getTracksAudioFeatures = async (id: string): Promise<IAudioFeaturesResponse | object> => {
+export const getTracksAudioFeatures = async (id: string): Promise<IAudioFeaturesResponse | null> => {
   const { response } = await spotifyFetch(`${SPOTIFY_GET_TRACK_AUDIO_FEATURES_URL}/${id}`);
 
-  const { status } = response;
-
-  if (status === 200) {
-    return await response.json();
-  } else {
-    return {};
-  }
+  return response.status === 200
+    ? response.json() as Promise<IAudioFeaturesResponse>
+    : null;
 };
 
 /**
@@ -229,7 +225,7 @@ export const getTopPlayed = async (timeRange: string): Promise<ITrackObject[]> =
   const { status } = response;
 
   if (status === 200) {
-    const data: IPagingObject<ITrackObject> = await response.json();
+    const data = await response.json() as IPagingObject<ITrackObject>;
     return data.items;
   } else {
     return [];
@@ -247,7 +243,7 @@ export const getSavedTracks = async (): Promise<ITrackObject[]> => {
   const { status } = response;
 
   if (status === 200) {
-    const data: IPagingObject<ISavedTrackObject> = await response.json();
+    const data = await response.json() as IPagingObject<ISavedTrackObject>;
     return data.items.map((item) => item.track);
   } else {
     return [];
@@ -265,7 +261,7 @@ export const getRecentlyPlayedTracks = async (): Promise<ITrackObject[]> => {
   const { status } = response;
 
   if (status === 200) {
-    const data: ICursorBasedPagingObject<IPlayHistoryObject> = await response.json();
+    const data = await response.json() as ICursorBasedPagingObject<IPlayHistoryObject>;
     return data.items.map((item) => item.track);
   } else {
     return [];

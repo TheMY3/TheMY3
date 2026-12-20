@@ -3,13 +3,12 @@ import {
   VercelRequest,
   VercelResponse,
 } from '@vercel/node';
-import { renderToString } from 'react-dom/server';
 
 // Local Imports
 import { getChessCardData } from '../../services/chess';
 import {
-  convertToImageResponse,
   getTheme,
+  sendImage,
 } from '../../services/general';
 import {
   CHESS_CACHE_CONTROL,
@@ -33,6 +32,5 @@ export default async function (req: VercelRequest, res: VercelResponse) {
 
   const data = await getChessCardData(CHESS_COM_USERNAME);
 
-  convertToImageResponse(res, CHESS_CACHE_CONTROL);
-  return res.send(renderToString(LastGame({ data, theme: getTheme(req) })));
+  return sendImage(res, LastGame({ data, theme: getTheme(req) }), CHESS_CACHE_CONTROL);
 }

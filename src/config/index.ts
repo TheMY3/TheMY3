@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 
-dotenv.config();
+// quiet: dotenv 17+ logs every load, i.e. each function cold start in Vercel's logs.
+dotenv.config({ quiet: true });
 
 /**
  * Chess.com username whose last game is shown.

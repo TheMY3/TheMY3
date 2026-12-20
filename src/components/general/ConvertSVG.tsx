@@ -26,18 +26,14 @@ interface IConvertSVGParameters {
  * @param {Theme} theme Palette to declare, light by default. The inner HTML
  *   wrapper gets class `theme-<theme>` for the few rules one theme needs
  *   (`.theme-dark .x { ... }`).
- * @returns {React.FC} Functional React component.
+ * @returns {React.JSX.Element} Rendered component.
  */
-const ConvertSVG: React.StatelessComponent<{
-  height: string,
-  theme?: Theme,
-  width: string,
-}> = ({
+const ConvertSVG = ({
   children,
   height,
   theme = 'light',
   width,
-}: IConvertSVGParameters) => (
+}: IConvertSVGParameters): React.JSX.Element => (
   <svg
     height={height}
     width={width}
