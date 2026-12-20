@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 
-dotenv.config();
+// quiet: dotenv 17+ logs every load, which would land in each Vercel request log.
+dotenv.config({ quiet: true });
 
 /**
  * Chess.com username whose last game is shown.
