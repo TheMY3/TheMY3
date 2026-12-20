@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server';
 
 import { Skills } from '../../src/components/skills/Skills';
-import { SKILL_LABELS, SKILLS_CSS } from '../../src/components/skills/config';
+import { SKILLS_CSS, skillLabel } from '../../src/components/skills/config';
 import { THEMES } from '../../src/components/general/config';
 
 test('each theme declares its tile colours and tags the root with its name', () => {
@@ -39,5 +39,6 @@ test('every icon is captioned with its name, in the muted text colour', () => {
   expect(html).toContain('<span class="label">GitHub Actions</span>');
   expect(html).toContain('<span class="label">AeroSpace</span>');
   expect(SKILLS_CSS).toMatch(/\.label \{[^}]*color: var\(--text-muted\)/);
-  expect(SKILL_LABELS.Vscode).toBe('VS Code');
+  expect(skillLabel('Vscode')).toBe('VS Code');
+  expect(skillLabel('Docker')).toBe('Docker');
 });

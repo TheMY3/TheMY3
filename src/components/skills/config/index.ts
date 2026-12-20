@@ -115,70 +115,50 @@ export const PATHS: Record<string, React.FC> = {
 };
 
 /**
- * Caption under each icon: a logo alone is not always recognisable.
+ * Caption under each icon: a logo alone is not always recognisable. Most
+ * keys are the name already; these are the ones that are not.
  */
-export const SKILL_LABELS: Record<string, string> = {
+const LABEL_OVERRIDES: Record<string, string> = {
   Aerospace: 'AeroSpace',
   Alpinejs: 'Alpine.js',
-  Ansible: 'Ansible',
   Arch: 'Arch Linux',
-  AWS: 'AWS',
-  Bash: 'Bash',
-  Bootstrap: 'Bootstrap',
-  CentOS: 'CentOS',
   Circleci: 'CircleCI',
   Claude: 'Claude Code',
-  Cloudflare: 'Cloudflare',
-  Codex: 'Codex',
-  Copilot: 'Copilot',
-  CSS: 'CSS',
   Digitalocean: 'DigitalOcean',
-  Docker: 'Docker',
-  Fedora: 'Fedora',
-  Ghostty: 'Ghostty',
   Githubactions: 'GitHub Actions',
   Golang: 'Go',
-  HTML: 'HTML',
-  Hyprland: 'Hyprland',
   Javascript: 'JavaScript',
   Jquery: 'jQuery',
-  Kubernetes: 'Kubernetes',
-  Laravel: 'Laravel',
-  Linode: 'Linode',
-  Lua: 'Lua',
   Macos: 'macOS',
-  Manticore: 'Manticore',
   Mariadb: 'MariaDB',
-  Meilisearch: 'Meilisearch',
   Mongodb: 'MongoDB',
   Mysql: 'MySQL',
-  Neovim: 'Neovim',
-  Nginx: 'Nginx',
   Phpstorm: 'PhpStorm',
   Postgresql: 'PostgreSQL',
-  PHP: 'PHP',
-  Python: 'Python',
-  Redis: 'Redis',
   Sqlite: 'SQLite',
   Sublime: 'Sublime Text',
   Tailwind: 'Tailwind CSS',
-  Terraform: 'Terraform',
   Typescript: 'TypeScript',
-  Ubuntu: 'Ubuntu',
-  Vercel: 'Vercel',
-  Vim: 'Vim',
   Vscode: 'VS Code',
   Vue: 'Vue.js',
-  Windsurf: 'Windsurf',
-  Zsh: 'Zsh',
 };
 
+export const skillLabel = (key: string): string => LABEL_OVERRIDES[key] ?? key;
+
+// Tile layout: the 70px icon with a margin around it, a caption line under it.
+const ICON_SIZE = 70;
+const ICON_MARGIN = 12;
+const CAPTION_GAP = 4;
+const CAPTION_LINE = 14;
+const ROW_GAP = 8;
+
+export const SKILL_TILE_WIDTH = ICON_MARGIN + ICON_SIZE + ICON_MARGIN;
+export const SKILL_TILE_HEIGHT = ICON_MARGIN + ICON_SIZE + CAPTION_GAP + CAPTION_LINE + ROW_GAP;
+
 /**
- * Tile footprint: 70px icon + 12px margin on each side; below it a 14px
- * caption line and 8px to the next row (12 + 70 + 4 + 14 + 8).
+ * Longest caption that fits the tile at 11px (checked by eye: "GitHub Actions").
  */
-export const SKILL_TILE_WIDTH = 94;
-export const SKILL_TILE_HEIGHT = 108;
+export const MAX_LABEL_LENGTH = 14;
 
 /**
  * Icons per row; 8 tiles fit the 800px README column.
@@ -205,15 +185,18 @@ export const SKILLS_CSS = `
   border: 1px solid var(--tile-border);
   border-radius: 12px;
   box-shadow: var(--tile-shadow);
-  margin: 12px 12px 4px;
+  margin: ${ICON_MARGIN}px ${ICON_MARGIN}px ${CAPTION_GAP}px;
   padding: 8px;
   flex-shrink: 0;
 }
 
 #icon-wrapper .label {
   color: var(--text-muted);
-  font: 11px/14px ${TEXT_FONT_FAMILIES['default']};
+  font: 11px/${CAPTION_LINE}px ${TEXT_FONT_FAMILIES['default']};
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /*

@@ -4,11 +4,11 @@ import React from 'react';
 // Local Imports
 import {
   PATHS,
-  SKILL_LABELS,
   SKILL_TILE_HEIGHT,
   SKILL_TILE_WIDTH,
   SKILLS_CSS,
   SKILLS_PER_ROW,
+  skillLabel,
 } from './config';
 import ConvertSVG from '../general/ConvertSVG';
 
@@ -41,7 +41,7 @@ export const Skills: React.FC<ISkillsParameters> = ({ skills, theme = 'light' }:
         {skills.map((skillName) => (
             <div key={skillName}>
               {React.createElement(PATHS[skillName])}
-              <span className="label">{SKILL_LABELS[skillName]}</span>
+              <span className="label">{skillLabel(skillName)}</span>
             </div>
         ))}
       </div>
