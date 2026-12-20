@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { TEXT_FONT_FAMILIES } from '../../general/config';
+
 import Aerospace from './aerospace';
 import Alpinejs from './alpinejs';
 import Ansible from './ansible';
@@ -112,6 +114,77 @@ export const PATHS: Record<string, React.FC> = {
   Zsh,
 };
 
+/**
+ * Caption under each icon: a logo alone is not always recognisable.
+ */
+export const SKILL_LABELS: Record<string, string> = {
+  Aerospace: 'AeroSpace',
+  Alpinejs: 'Alpine.js',
+  Ansible: 'Ansible',
+  Arch: 'Arch Linux',
+  AWS: 'AWS',
+  Bash: 'Bash',
+  Bootstrap: 'Bootstrap',
+  CentOS: 'CentOS',
+  Circleci: 'CircleCI',
+  Claude: 'Claude Code',
+  Cloudflare: 'Cloudflare',
+  Codex: 'Codex',
+  Copilot: 'Copilot',
+  CSS: 'CSS',
+  Digitalocean: 'DigitalOcean',
+  Docker: 'Docker',
+  Fedora: 'Fedora',
+  Ghostty: 'Ghostty',
+  Githubactions: 'GitHub Actions',
+  Golang: 'Go',
+  HTML: 'HTML',
+  Hyprland: 'Hyprland',
+  Javascript: 'JavaScript',
+  Jquery: 'jQuery',
+  Kubernetes: 'Kubernetes',
+  Laravel: 'Laravel',
+  Linode: 'Linode',
+  Lua: 'Lua',
+  Macos: 'macOS',
+  Manticore: 'Manticore',
+  Mariadb: 'MariaDB',
+  Meilisearch: 'Meilisearch',
+  Mongodb: 'MongoDB',
+  Mysql: 'MySQL',
+  Neovim: 'Neovim',
+  Nginx: 'Nginx',
+  Phpstorm: 'PhpStorm',
+  Postgresql: 'PostgreSQL',
+  PHP: 'PHP',
+  Python: 'Python',
+  Redis: 'Redis',
+  Sqlite: 'SQLite',
+  Sublime: 'Sublime Text',
+  Tailwind: 'Tailwind CSS',
+  Terraform: 'Terraform',
+  Typescript: 'TypeScript',
+  Ubuntu: 'Ubuntu',
+  Vercel: 'Vercel',
+  Vim: 'Vim',
+  Vscode: 'VS Code',
+  Vue: 'Vue.js',
+  Windsurf: 'Windsurf',
+  Zsh: 'Zsh',
+};
+
+/**
+ * Tile footprint: 70px icon + 12px margin on each side; below it a 14px
+ * caption line and 8px to the next row (12 + 70 + 4 + 14 + 8).
+ */
+export const SKILL_TILE_WIDTH = 94;
+export const SKILL_TILE_HEIGHT = 108;
+
+/**
+ * Icons per row; 8 tiles fit the 800px README column.
+ */
+export const SKILLS_PER_ROW = 8;
+
 export const SKILLS_CSS = `
 #icon-wrapper {
   display: flex;
@@ -120,7 +193,11 @@ export const SKILLS_CSS = `
 }
 
 #icon-wrapper > div {
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: ${SKILL_TILE_WIDTH}px;
+  height: ${SKILL_TILE_HEIGHT}px;
 }
 
 #icon-wrapper svg {
@@ -128,8 +205,15 @@ export const SKILLS_CSS = `
   border: 1px solid var(--tile-border);
   border-radius: 12px;
   box-shadow: var(--tile-shadow);
-  margin: 12px;
+  margin: 12px 12px 4px;
   padding: 8px;
+  flex-shrink: 0;
+}
+
+#icon-wrapper .label {
+  color: var(--text-muted);
+  font: 11px/14px ${TEXT_FONT_FAMILIES['default']};
+  white-space: nowrap;
 }
 
 /*
@@ -142,13 +226,3 @@ export const SKILLS_CSS = `
 .theme-dark .ink-stroke { stroke: var(--text); }
 .theme-dark #icon-wrapper svg.light-tile { background: var(--text); }
 `;
-
-/**
- * Tile footprint: 70px icon + 12px margin on each side.
- */
-export const SKILL_TILE_SIZE = 94;
-
-/**
- * Icons per row; 8 tiles fit the 800px README column.
- */
-export const SKILLS_PER_ROW = 8;

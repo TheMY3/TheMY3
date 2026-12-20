@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server';
 
 import { Skills } from '../../src/components/skills/Skills';
-import { SKILLS_CSS } from '../../src/components/skills/config';
+import { SKILL_LABELS, SKILLS_CSS } from '../../src/components/skills/config';
 import { THEMES } from '../../src/components/general/config';
 
 test('each theme declares its tile colours and tags the root with its name', () => {
@@ -28,8 +28,16 @@ test('every row is one width with its icons centred, so phones scale all rows al
     const html = renderToString(Skills({ skills: Array(n).fill('PHP') }));
     return (html.match(/<svg height="(\d+)" width="(\d+)"/) ?? []).slice(1).map(Number);
   };
-  expect(size(1)).toEqual([94, 752]);
-  expect(size(8)).toEqual([94, 752]);
-  expect(size(9)).toEqual([188, 752]);
+  expect(size(1)).toEqual([108, 752]);
+  expect(size(8)).toEqual([108, 752]);
+  expect(size(9)).toEqual([216, 752]);
   expect(SKILLS_CSS).toMatch(/#icon-wrapper \{[^}]*justify-content: center/);
+});
+
+test('every icon is captioned with its name, in the muted text colour', () => {
+  const html = renderToString(Skills({ skills: ['Githubactions', 'Aerospace'] }));
+  expect(html).toContain('<span class="label">GitHub Actions</span>');
+  expect(html).toContain('<span class="label">AeroSpace</span>');
+  expect(SKILLS_CSS).toMatch(/\.label \{[^}]*color: var\(--text-muted\)/);
+  expect(SKILL_LABELS.Vscode).toBe('VS Code');
 });
