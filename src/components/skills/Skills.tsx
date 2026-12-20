@@ -19,7 +19,8 @@ export interface ISkillsParameters {
 }
 
 /**
- * Row of skill icons, sized to fit them so the README can centre it.
+ * Skill icons as one image, up to SKILLS_PER_ROW per line, sized to fit them
+ * so the README can centre it.
  *
  * @param {string[]} skills List of skills to display.
  * @param {Theme} theme Palette, light by default.

@@ -1,7 +1,7 @@
 # Skills refresh and dark theme
 
 **Date:** 2026-12-20
-**Status:** implemented on `feat/skills-refresh`
+**Status:** implemented
 
 ## Goal
 
@@ -14,9 +14,9 @@ and give the rows the same light/dark treatment as the chess and Spotify cards.
 - **Layout: current stack on top, one "Also worked with" row at the bottom.**
   Asked two independent reviewers (hiring view, design view); both rejected
   dimmed "past" icons in mixed rows: faded logos read as broken and vanish in
-  the dark theme. Nine categories merged into six.
-- **Inventory from the repos.** A sweep of `~/Developer/freelancehunt/*`,
-  `~/Developer/themy3/*` and dotfiles decided each item. Added: TypeScript,
+  the dark theme. Nine categories became six current-stack rows plus the past row.
+- **Inventory from the repos.** A sweep of my work and personal repos and
+  dotfiles decided each item. Added: TypeScript,
   Alpine.js, Tailwind, MariaDB, Meilisearch, CircleCI, GitHub Actions, macOS,
   AeroSpace, Ghostty, VS Code, Vim. Moved to the past row: Go (no Go code in any
   repo), jQuery, Bootstrap, PostgreSQL, MongoDB, SQLite, DigitalOcean (droplet
@@ -24,22 +24,30 @@ and give the rows the same light/dark treatment as the chess and Spotify cards.
   Copilot. Removed unused icons: Git, Sway.
 - **One endpoint, `/api/skills?set=<name>&theme=dark`.** Replaces nine
   functions (Vercel Hobby allows 12; now 4 used). Unknown set is a 404. Rows
-  are cached a day at the edge: they only change with a deploy, which clears
-  the cache.
+  are cached a day: they only change with a deploy, which purges Vercel's
+  cache (GitHub's image proxy may lag up to a day). The handler renders before
+  setting image headers, so a failed render is a plain, uncached 500.
 - **Dark theme: dark tiles like the other cards, logo ink lit up.** Light-grey
   tiles were legible but 40 bright squares outshout the dark cards. Instead,
   the near-black parts of ~20 logos (lettering, outlines) carry
   `className="ink"` / `"ink-stroke"`; only the dark theme styles them with
   `var(--text)`, so brand colours stay and the light theme is untouched.
-  Manticore (raster) and Linode (its dark greens are the logo) keep a light tile.
+  Manticore (raster) and Linode (its dark greens are the logo) carry
+  `className="light-tile"` on their `<svg>` and keep a light tile.
+  ConvertSVG tags its inner HTML wrapper `theme-light` / `theme-dark`, so these
+  rules are written `.theme-dark .ink` etc. (Plain `light`/`dark` collided with
+  the chess board's square classes.)
 - **Image sized to its icons** (94px per tile, up to 8 per row) so the README
   centres each row; previously every row was an 800px box with icons on the left.
 
 ## Guards (tests)
 
 - Every key in a set has an icon, every icon is used, no key in two sets.
-- An icon whose colours are all dark on the dark tile must use `ink` (or be a
-  light-tile skill): catches a black logo added without the class.
+- An icon whose colours are all dark on the dark tile must use `ink` or
+  `light-tile`: catches a black logo added without either.
+- Ids are unique across all icons (PhpStorm, Python and SQLite shared
+  `linearGradient-*`; now prefixed); every icon is 70x70.
+- No card's CSS styles the `theme-*` wrapper itself.
 - Every icon declares a fill (`ConvertSVG` sets `fill="none"`, which unfilled
   paths inherit) and declares `xmlns:xlink` if it uses xlink (else the whole
   image fails to parse).

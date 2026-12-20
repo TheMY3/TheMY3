@@ -11,7 +11,7 @@ function Icon() {
         >
             <defs>
                 <linearGradient
-                    id="linearGradient-1"
+                    id="sqlite-linearGradient-1"
                     x1="57.662%"
                     x2="57.662%"
                     y1="2.046%"
@@ -31,7 +31,7 @@ function Icon() {
                 d="M157.888 9.952H17.15C7.717 9.952 0 17.67 0 27.102V182.31c0 9.432 7.717 17.15 17.15 17.15h92.693c-1.052-46.122 14.698-135.63 48.045-189.508z"
             ></path>
             <path
-                fill="url(#linearGradient-1)"
+                fill="url(#sqlite-linearGradient-1)"
                 d="M152.775 14.955H17.15c-6.698 0-12.148 5.449-12.148 12.148v143.883c30.716-11.788 76.817-21.96 108.693-21.498 6.406-33.494 25.232-99.134 39.08-134.533z"
             ></path>
             <path

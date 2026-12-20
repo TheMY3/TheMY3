@@ -11,7 +11,7 @@ function Icon() {
         >
             <defs>
                 <linearGradient
-                    id="linearGradient-1"
+                    id="phpstorm-linearGradient-1"
                     x1="1.354%"
                     x2="75.58%"
                     y1="144.125%"
@@ -23,7 +23,7 @@ function Icon() {
                     <stop offset="94%" stopColor="#FF318C"></stop>
                 </linearGradient>
                 <linearGradient
-                    id="linearGradient-2"
+                    id="phpstorm-linearGradient-2"
                     x1="60.023%"
                     x2="25.411%"
                     y1="98.52%"
@@ -36,7 +36,7 @@ function Icon() {
                     <stop offset="52%" stopColor="#B345F1"></stop>
                 </linearGradient>
                 <linearGradient
-                    id="linearGradient-3"
+                    id="phpstorm-linearGradient-3"
                     x1="87.772%"
                     x2="17.941%"
                     y1="80.797%"
@@ -47,15 +47,15 @@ function Icon() {
                 </linearGradient>
             </defs>
             <path
-                fill="url(#linearGradient-1)"
+                fill="url(#phpstorm-linearGradient-1)"
                 d="M0 49.2L43.6 0l89.2 19.2 12 36.4-8.8 63.2-35.462-18.148L102.4 151.2v44l-78 .8L0 49.2z"
             ></path>
             <path
-                fill="url(#linearGradient-2)"
+                fill="url(#phpstorm-linearGradient-2)"
                 d="M80.8 150L85.6 89.6 158 15.2 222.8 27.2 256 110 221.2 144.4 164.8 135.2 129.2 172z"
             ></path>
             <path
-                fill="url(#linearGradient-3)"
+                fill="url(#phpstorm-linearGradient-3)"
                 d="M158 15.2L54 107.6 74 226 160.4 256 256 198.8z"
             ></path>
             <path d="M48 48H208V208H48z"></path>

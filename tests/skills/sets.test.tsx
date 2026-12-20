@@ -21,7 +21,7 @@ test('every icon is shown in some set', () => {
   Object.keys(PATHS).forEach((key) => expect(allKeys).toContain(key));
 });
 
-// WCAG relative luminance contrast of a hex colour against the dark tile
+// WCAG contrast ratio between two hex colours
 const contrast = (hex: string, against: string): number => {
   const lum = (h: string) => {
     let s = h.slice(1);
@@ -41,6 +41,7 @@ test('an icon with only dark colours marks them as ink, so the dark theme can li
     if (html.includes('class="ink') || html.includes('class="light-tile"')) return false;
     const colours = (html.match(/(?:fill|stroke|stop-color)="#[0-9a-fA-F]{3,6}"/g) ?? [])
       .map((attr) => attr.split('"')[1]);
+    // below ~1.6:1 a colour is effectively invisible on the tile
     return colours.length > 0 && colours.every((c) => contrast(c, tile) < 1.6);
   });
   expect(unmarked).toEqual([]);
@@ -52,4 +53,14 @@ test('icons say what they fill: ConvertSVG sets fill="none", which an unfilled p
 
 test('icons that use xlink declare its namespace, or the whole image fails to load', () => {
   expect(failing((html) => html.includes('xlink:') && !html.includes('xmlns:xlink'))).toEqual([]);
+});
+
+
+test('ids are unique across all icons, so regrouping sets cannot cross-wire gradients', () => {
+  const ids = ([] as string[]).concat(...icons.map(([, html]) => (html.match(/\sid="[^"]+"/g) ?? [])));
+  expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+});
+
+test('every icon is 70x70, the size the tile grid is computed from', () => {
+  expect(failing((html) => !/^<svg[^>]*\swidth="70"[^>]*\sheight="70"|^<svg[^>]*\sheight="70"[^>]*\swidth="70"/.test(html))).toEqual([]);
 });

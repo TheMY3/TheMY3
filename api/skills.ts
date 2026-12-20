@@ -9,7 +9,7 @@ import skillsHandler from '../src/handlers/general/skills';
 import { ERROR_MESSAGE_500 } from '../src/config';
 
 /**
- * Returns one row of skill icons, see src/handlers/general/skills.ts.
+ * Returns one set of skill icons as an image, see src/handlers/general/skills.ts.
  *
  * @param {VercelRequest} req Request for image.
  * @param {VercelResponse} res Response to request.

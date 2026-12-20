@@ -137,9 +137,9 @@ export const SKILLS_CSS = `
  * lit up that way (a raster, a dark-green logo) keep a light tile instead.
  * The light theme keeps brand colours and the original tiles.
  */
-.dark .ink { fill: var(--text); }
-.dark .ink-stroke { stroke: var(--text); }
-.dark #icon-wrapper svg.light-tile { background: var(--text); }
+.theme-dark .ink { fill: var(--text); }
+.theme-dark .ink-stroke { stroke: var(--text); }
+.theme-dark #icon-wrapper svg.light-tile { background: var(--text); }
 `;
 
 /**

@@ -1,7 +1,7 @@
 import { VercelRequest, VercelResponse } from '@vercel/node';
 
 import handler from '../../src/handlers/general/skills';
-import { IMAGE_RESPONSE_HEADERS, SKILLS_CACHE_CONTROL } from '../../src/config';
+import { IMAGE_RESPONSE_HEADERS, SKILL_SETS, SKILLS_CACHE_CONTROL } from '../../src/config';
 import { THEMES } from '../../src/components/general/config';
 
 const call = async (query: Record<string, string>) => {
@@ -31,4 +31,10 @@ test('unknown or missing set is a 404', async () => {
     expect(status).toHaveBeenCalledWith(404);
     expect(setHeader).not.toHaveBeenCalledWith(...IMAGE_RESPONSE_HEADERS);
   }
+});
+
+test('a list of sets is a 404 too, and a 404 names the valid sets', async () => {
+  const { status, send } = await call({ set: ['languages', 'data'] } as unknown as Record<string, string>);
+  expect(status).toHaveBeenCalledWith(404);
+  expect(send.mock.calls[0][0]).toContain(Object.keys(SKILL_SETS).join(', '));
 });

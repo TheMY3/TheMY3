@@ -131,7 +131,8 @@ export const SKILL_SETS: Record<string, string[]> = {
 };
 
 /**
- * Skill rows never change between deploys, and a deploy clears Vercel's cache.
+ * Skill rows change only with a deploy, which purges Vercel's edge cache;
+ * GitHub's image proxy may still show the old row for up to a day.
  */
 export const SKILLS_CACHE_CONTROL = 's-maxage=86400, stale-while-revalidate=604800';
 
