@@ -20,6 +20,10 @@ updates:
       # Node: bump them by hand together with engines and the Vercel Node version.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # TypeScript 7: ts-jest (<7) and typescript-eslint (<6.1) don't support it
+      # yet. Drop this once both list it in their peer dependencies.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
