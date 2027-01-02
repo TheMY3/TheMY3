@@ -8,6 +8,11 @@ import { SKILL_SETS } from '../../src/config';
 import { parseFen } from '../../src/services/chess';
 import { Theme } from '../../src/types/general';
 
+/** Contents of every <style> in a rendered card. */
+export const cardStyles = (svg: string): string[] => (
+  [...svg.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(([, css]) => css)
+);
+
 const track = { image: 'data:image/png;base64,AAAA', artist: 'a', name: 'n', href: '#' };
 
 /**

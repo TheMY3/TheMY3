@@ -16,8 +16,8 @@ export const CHESS_COM_USERNAME = process.env.CHESS_COM_USERNAME || 'themy3';
 export const CHESS_CACHE_CONTROL = 's-maxage=1800, stale-while-revalidate=86400';
 
 /**
- * Top-played lists change slowly, and each render calls Spotify three times
- * and downloads every cover: cache for 10 minutes (and per theme variant).
+ * Top-played lists change slowly, and each render calls Spotify once per list
+ * and downloads every cover: cache for 10 minutes (per theme and layout).
  */
 export const TOP_PLAYED_CACHE_CONTROL = 's-maxage=600, stale-while-revalidate=3600';
 
