@@ -2,6 +2,18 @@
 import { IAudioFeaturesResponse } from '../../../types/spotify';
 
 /**
+ * Text fades in by colour: opacity and transform break cards on iPhones, see
+ * ConvertSVG.
+ */
+const APPEAR_KEYFRAMES = `
+@keyframes appear {
+  from {
+    color: transparent;
+  }
+}
+`;
+
+/**
  * Style for NowPlaying component.
  *
  * @param {IAudioFeaturesResponse | null} audioFeatures Drive the bars' tempo and colour; null gives the defaults.
@@ -17,12 +29,6 @@ export const NOW_PLAYING_CSS = (
 .now-playing-wrapper {
   display: flex;
   justify-content: center;
-  mix-blend-mode: difference;
-}
-
-p {
-  display: block;
-  opacity: 0;
 }
 
 img:not([src]) {
@@ -30,16 +36,12 @@ img:not([src]) {
   border: 1px solid var(--progress-track);
   border-radius: 6px;
   content: url("data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==");
-  mix-blend-mode: normal;
 }
 
-.progress-bar,
 #track,
 #artist,
-#cover,
 #title {
-  animation: appear 300ms ease-out forwards;
-  opacity: 0;
+  animation: appear 300ms ease-out backwards;
 }
 
 #track,
@@ -65,8 +67,6 @@ img:not([src]) {
 }
 
 #cover {
-  animation-delay: 300ms;
-  animation-name: cover-appear;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 3px 10px rgba(0,0,0,0.05);
 }
 
@@ -100,28 +100,20 @@ img:not([src]) {
 }
 
 .progress-bar {
-  animation-delay: 550ms;
   border: 1px solid var(--progress-track);
   border-radius: 4px;
-  height: 4px;
+  height: 6px;
   margin: -1px;
   margin-top: 4px;
   overflow: hidden;
-  padding: 2px;
-  position: relative;
   width: 100%;
-  z-index: 0;
 }
 
 #progress {
   animation: progress ${duration}ms linear;
   animation-delay: -${progress}ms;
   background-color: var(--progress);
-  height: 6px;
-  left: 0;
-  position: absolute;
-  top: -1px;
-  transform-origin: left center;
+  height: 100%;
   width: 100%;
 }
 
@@ -130,34 +122,10 @@ img:not([src]) {
   background: var(--progress-track) !important;
 }
 
-@keyframes cover-appear {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateX(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
+${ APPEAR_KEYFRAMES }
 @keyframes progress {
   from {
-    transform: scaleX(0)
-  }
-  to {
-    transform: scaleX(1)
+    width: 0;
   }
 }
 
@@ -184,11 +152,6 @@ a {
   color: inherit;
   cursor: pointer;
   text-decoration: none;
-}
-
-p {
-  display: block;
-  opacity: 0;
 }
 
 img:not([src]) {
@@ -219,10 +182,8 @@ img:not([src]) {
 
 .name,
 .artist,
-.cover,
 .title {
-  opacity: 0;
-  animation: appear 300ms ease-out forwards;
+  animation: appear 300ms ease-out backwards;
 }
 
 .title {
@@ -248,8 +209,6 @@ img:not([src]) {
 }
 
 .cover {
-  animation-name: cover-appear;
-  animation-delay: 300ms;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 3px 10px rgba(0,0,0,0.05);
 }
 
@@ -257,27 +216,7 @@ img:not([src]) {
   box-shadow: none;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateX(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes cover-appear {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
+${ APPEAR_KEYFRAMES }
 `;
 
 /**

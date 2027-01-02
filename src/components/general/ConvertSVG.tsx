@@ -21,6 +21,11 @@ interface IConvertSVGParameters {
  * Most important component here. Allows us to send components as images back to Github.
  * Everything we make will be inside.
  *
+ * Opacity, transform, position, blend modes and anything else that gives an
+ * element its own layer are off limits in the HTML inside: WebKit (every
+ * iPhone browser) draws such elements at full size, out of place, instead of
+ * scaling them with the image. tests/webkit-layers.test.tsx has the list.
+ *
  * @param {string} width Width of the component.
  * @param {string} height Height of the component.
  * @param {Theme} theme Palette to declare, light by default. The inner HTML

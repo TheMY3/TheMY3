@@ -1,4 +1,4 @@
-import { renderAllCards } from './helpers/cards';
+import { cardStyles, renderAllCards } from './helpers/cards';
 
 const cards = renderAllCards('dark');
 
@@ -6,7 +6,7 @@ const cards = renderAllCards('dark');
 // inside an <img>, so a bare & or < in any CSS would make the whole image
 // fail to load.
 test.each(Object.keys(cards))('%s: CSS has no & or < that would break the SVG as XML', (name) => {
-  const styles = [...cards[name].matchAll(/<style>([\s\S]*?)<\/style>/g)].map(([, css]) => css);
+  const styles = cardStyles(cards[name]);
 
   expect(styles.length).toBeGreaterThan(0);
   for (const css of styles) {

@@ -13,14 +13,18 @@ import Text from '../general/Text';
 import { IConvertedTrackObject } from '../../types/spotify';
 import { Theme } from '../../types/general';
 
+/**
+ * Width of one list, margins included: three make an 800px card.
+ */
+const LIST_WIDTH = 800 / 3;
+
 export interface ITopPlayedProps {
   theme?: Theme;
   trackLists: IConvertedTrackObject[][];
 }
 
 /**
- * Displays three lists of tracks.
- *
+ * Displays lists of tracks side by side, the card as wide as they need.
  * @param {IConvertedTrackObject[][]} trackLists List of lists of tracks to display.
  * @param {Theme} theme Palette, light by default.
  * @returns {React.JSX.Element} Rendered component.
@@ -31,7 +35,7 @@ export const TopPlayed = ({
 }: ITopPlayedProps): React.JSX.Element => {
   return (
     <ConvertSVG
-      width="800"
+      width={ `${Math.round(trackLists.length * LIST_WIDTH)}` }
       height="493"
       theme={ theme }>
       <div className="top-played-wrapper">

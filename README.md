@@ -14,6 +14,8 @@ hello! here's a little about me:
 
 <p align="center">
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="https://themy3.vercel.app/api/top-played?layout=narrow&theme=dark">
+    <source media="(max-width: 600px)" srcset="https://themy3.vercel.app/api/top-played?layout=narrow">
     <source media="(prefers-color-scheme: dark)" srcset="https://themy3.vercel.app/api/top-played?theme=dark">
     <img src="https://themy3.vercel.app/api/top-played">
   </picture>
