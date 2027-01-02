@@ -22,6 +22,7 @@ import {
   IConvertedTrackObject,
   ICurrentlyPlayingResponse,
   ICursorBasedPagingObject,
+  IImageObject,
   IPagingObject,
   IPlayHistoryObject,
   ISavedTrackObject,
@@ -269,6 +270,22 @@ export const getRecentlyPlayedTracks = async (): Promise<ITrackObject[]> => {
 };
 
 /**
+ * Cards draw covers at 48px; a phone screen has up to 3 pixels for each.
+ */
+const MIN_COVER_WIDTH = 48 * 3;
+
+/**
+ * Picks the smallest cover that stays sharp in a card: each one is embedded in
+ * the SVG, and the widest (640px) made the top-played card over 2 MB.
+ *
+ * @param {IImageObject[]} images Sizes of one cover, widest first, at least one.
+ * @returns {IImageObject} Cover to embed, the widest if none is big enough.
+ */
+const pickCover = (images: IImageObject[]): IImageObject => (
+  images.filter(({ width }) => width >= MIN_COVER_WIDTH).pop() ?? images[0]
+);
+
+/**
  * Removes data and simplifies track object.
  *
  * @param {ITrackObject} track Track object to be converted.
@@ -277,7 +294,7 @@ export const getRecentlyPlayedTracks = async (): Promise<ITrackObject[]> => {
 export const convertTrackToMinimumData = async (track: ITrackObject): Promise<IConvertedTrackObject> => {
   let albumArtUrl = 'https://raw.githubusercontent.com/andyruwruw/andyruwruw/master/src/assets/images/default-album-art.png';
   if ('album' in track && 'images' in track.album && track.album.images.length) {
-    albumArtUrl = track.album.images[0].url;
+    albumArtUrl = pickCover(track.album.images).url;
   }
   const image = await getImageData(albumArtUrl);
 

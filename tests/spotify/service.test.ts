@@ -104,3 +104,17 @@ test.each([
 
   expect(image).toMatch(/^data:image\//);
 });
+
+// Spotify lists a cover's sizes widest first; width may be null.
+test.each([
+  ['the smallest that stays sharp', [640, 300, 64], 1],
+  ['the widest when all are too small', [100, 64], 0],
+  ['the first when sizes are unknown', [null, null], 0],
+])('convertTrackToMinimumData downloads one cover: %s', async (_, widths, expected) => {
+  fetchMock.mockResolvedValue(new Response(Buffer.from('img')));
+  const images = widths.map((width, index) => ({ width, url: `https://i.scdn.co/image/${index}` }));
+
+  await convertTrackToMinimumData({ album: { images } } as unknown as ITrackObject);
+
+  expect(fetchMock.mock.calls.map(([input]) => urlOf(input))).toEqual([`https://i.scdn.co/image/${expected}`]);
+});
