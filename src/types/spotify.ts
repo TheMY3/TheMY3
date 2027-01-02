@@ -7,7 +7,7 @@ interface IArtistSimplifiedObject {
   uri: string;
 }
 
-interface IImageObject {
+export interface IImageObject {
   height: number;
   url: string;
   width: number;
